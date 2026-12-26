@@ -10,7 +10,8 @@
 
   "custom/nix": {
     "format": "/nix",
-    "tooltip": false
+    "tooltip": false,
+    "on-click": "~/.config/waybar/power-menu.sh"
   },
 
   "niri/workspaces": {
