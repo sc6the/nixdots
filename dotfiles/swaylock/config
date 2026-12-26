@@ -1,50 +1,44 @@
-# Monochrome lock screen: pure black, no indicator - just type your password + Enter
-# (the colours below only matter if no-unlock-indicator is removed)
+# Monochrome lock screen: dimmed wallpaper with "LOCKED" text (lock.png), so it
+# can't be mistaken for a dead screen. The ring is fully transparent: only its
+# messages show ("Verifying", "Wrong", "Caps Lock"), under the text at the top.
 color=000000
+image=/home/simon/nixos/dotfiles/swaylock/lock.png
+scaling=fill
 font=JetBrainsMono Nerd Font
-font-size=16
-indicator-radius=80
+font-size=22
+indicator-radius=100
 indicator-thickness=4
-no-unlock-indicator
+indicator-y-position=170
 ignore-empty-password
 show-failed-attempts
 
-# Idle: dim grey ring
-inside-color=000000
-ring-color=555555
-line-color=000000
+inside-color=00000000
+inside-ver-color=00000000
+inside-wrong-color=00000000
+inside-clear-color=00000000
+inside-caps-lock-color=00000000
+ring-color=00000000
+ring-ver-color=00000000
+ring-wrong-color=00000000
+ring-clear-color=00000000
+ring-caps-lock-color=00000000
+line-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+line-clear-color=00000000
+line-caps-lock-color=00000000
 separator-color=00000000
+key-hl-color=00000000
+bs-hl-color=00000000
+caps-lock-key-hl-color=00000000
+caps-lock-bs-hl-color=00000000
+
 text-color=ffffff
-key-hl-color=ffffff
-bs-hl-color=555555
-
-# Checking the password
-inside-ver-color=000000
-ring-ver-color=ffffff
-line-ver-color=000000
 text-ver-color=ffffff
-
-# Wrong password (muted red, the only colour)
-inside-wrong-color=000000
-ring-wrong-color=b56c6c
-line-wrong-color=000000
-text-wrong-color=b56c6c
-
-# Input cleared
-inside-clear-color=000000
-ring-clear-color=bbbbbb
-line-clear-color=000000
+text-wrong-color=d18a8a
 text-clear-color=bbbbbb
-
-# Caps Lock on
-inside-caps-lock-color=000000
-ring-caps-lock-color=ffffff
-line-caps-lock-color=000000
 text-caps-lock-color=ffffff
-caps-lock-key-hl-color=bbbbbb
-caps-lock-bs-hl-color=555555
 
-# Keyboard layout box
 layout-bg-color=000000
 layout-border-color=ffffff
 layout-text-color=ffffff

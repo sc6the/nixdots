@@ -3,8 +3,13 @@
 { lib, librewolf, zip }:
 
 (librewolf.override {
+	# Both come signed from Mozilla and can still be disabled in the browser
+	extraPolicies.ExtensionSettings."FirefoxColor@mozilla.com" = {
+		installation_mode = "normal_installed";
+		install_url = "https://addons.mozilla.org/firefox/downloads/latest/firefox-color/latest.xpi";
+	};
 	extraPolicies.ExtensionSettings."{3c078156-979c-498b-8990-85f7987dd929}" = {
-		installation_mode = "normal_installed";   # Sidebery; can still be disabled
+		installation_mode = "normal_installed";   # Sidebery
 		install_url = "https://addons.mozilla.org/firefox/downloads/latest/sidebery/latest.xpi";
 	};
 	# Themes never switch on by themselves, so do it once on first start.

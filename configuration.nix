@@ -98,7 +98,7 @@ systemd.user.services.polkit-fuzzel = {
 	};
 };
 
-# Idle handling: lock after 5 min, screen off 30 s later, suspend after
+# Idle handling: lock after 5 min, screen off after 10 min, suspend after
 # 15 min when on battery. Always lock before suspend/hibernate.
 systemd.user.services.swayidle = {
 	description = "Idle manager (lock, screen off, suspend)";
@@ -116,7 +116,7 @@ systemd.user.services.swayidle = {
 		in lib.concatStringsSep " " [
 			"${pkgs.swayidle}/bin/swayidle -w"
 			"timeout 300 '${lock}'"
-			"timeout 330 '${niri} msg action power-off-monitors'"
+			"timeout 600 '${niri} msg action power-off-monitors'"
 			"timeout 900 '${suspendOnBattery}'"
 			"before-sleep '${lock}'"
 			"lock '${lock}'"
