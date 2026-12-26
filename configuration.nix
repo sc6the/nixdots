@@ -240,6 +240,7 @@ environment.systemPackages = with pkgs; [
 	imv
 	zathura
 	git
+	gh   # GitHub CLI, also handles git logins
 	claude-code
 ];
 
