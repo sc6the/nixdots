@@ -69,6 +69,35 @@
   nixpkgs.config.allowUnfree = true;
 programs.niri.enable = true;
 
+# Polkit agent: password prompts for GUI apps, shown as a fuzzel password box
+# (square, black/white, same look as the launcher). No GTK/Qt dialog.
+systemd.user.services.polkit-fuzzel = {
+	description = "Polkit agent using fuzzel";
+	wantedBy = [ "graphical-session.target" ];
+	partOf = [ "graphical-session.target" ];
+	after = [ "graphical-session.target" ];
+	serviceConfig = {
+		ExecStart = let
+			prompt = pkgs.writeShellScript "polkit-fuzzel-prompt" ''
+				# cmd-polkit sends one JSON message per line; answer password requests
+				while IFS= read -r msg; do
+					action=$(${pkgs.jq}/bin/jq -r '.action // empty' <<<"$msg")
+					[ "$action" = "request password" ] || continue
+					message=$(${pkgs.jq}/bin/jq -r '.message // "Authentication required"' <<<"$msg")
+					hint=$(${pkgs.jq}/bin/jq -r '.prompt // "Password:"' <<<"$msg")
+					if pw=$(${pkgs.fuzzel}/bin/fuzzel --dmenu --password --prompt-only "> " \
+						--mesg "$message" --placeholder "$hint" --width 50 </dev/null) && [ -n "$pw" ]
+					then ${pkgs.jq}/bin/jq -cn --arg p "$pw" '{action: "authenticate", password: $p}'
+					else echo '{"action":"cancel"}'
+					fi
+				done
+			'';
+		in "${pkgs.cmd-polkit}/bin/cmd-polkit-agent --serial --command ${prompt}";
+		Restart = "on-failure";
+		RestartSec = 2;
+	};
+};
+
 # Shell shortcuts
 environment.shellAliases = {
 	rebuild  = "sudo nixos-rebuild switch";
