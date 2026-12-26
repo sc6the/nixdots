@@ -1,6 +1,6 @@
 # Monochrome lock screen: dimmed wallpaper with "LOCKED" text (lock.png), so it
 # can't be mistaken for a dead screen. The ring is fully transparent: only its
-# messages show ("Verifying", "Wrong", "Caps Lock"), under the text at the top.
+# messages show ("Verifying", "Wrong", "Caps Lock"), under the text on the left.
 color=000000
 image=/home/simon/nixos/dotfiles/swaylock/lock.png
 scaling=fill
@@ -8,7 +8,8 @@ font=JetBrainsMono Nerd Font
 font-size=22
 indicator-radius=100
 indicator-thickness=4
-indicator-y-position=170
+indicator-x-position=420
+indicator-y-position=590
 ignore-empty-password
 show-failed-attempts
 
