@@ -174,8 +174,9 @@ environment.shellAliases = {
 	neofetch = "fastfetch";
 	c        = "clear";
 };
-# LocalSend (AirDrop-style file sharing); opens port 53317 so other devices can send to you
-programs.localsend = { enable = true; openFirewall = true; };
+# LocalSend protocol port for jocalsend (TUI), so other devices can find and send to you
+networking.firewall.allowedTCPPorts = [ 53317 ];
+networking.firewall.allowedUDPPorts = [ 53317 ];
 programs.neovim = {
 	enable = true;
 	defaultEditor = true;
