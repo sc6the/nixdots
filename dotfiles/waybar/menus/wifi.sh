@@ -2,7 +2,7 @@
 # Wi-Fi menu (fuzzel): pick a network, disconnect, toggle Wi-Fi.
 # Known networks connect directly; new secured ones ask for the password.
 
-menu() { fuzzel --dmenu --index --width 42 --prompt "$1" --lines "$2" ${3:+--mesg "$3"}; }
+menu() { fuzzel --dmenu --anchor top-right --x-margin 8 --y-margin 6 --index --width 42 --prompt "$1" --lines "$2" ${3:+--mesg "$3"}; }
 note() { notify-send -u low "Wi-Fi" "$1" 2>/dev/null; }
 
 if [ "$(nmcli -t -f WIFI radio)" != enabled ]; then
@@ -12,12 +12,14 @@ fi
 
 lock=$''
 labels=() ssids=() secure=()
-current=""
+# The connected network, looked up on its own: a router often broadcasts the
+# same name twice (2.4 + 5 GHz), and the in-use entry may be the duplicate.
+current=$(nmcli -t -e no -f IN-USE,SSID dev wifi list --rescan no 2>/dev/null | sed -n 's/^\*://p' | head -1)
 # IN-USE:SIGNAL:SECURITY:SSID  (SSID last, so colons inside it are kept)
 while IFS=: read -r inuse signal security ssid; do
   [ -z "$ssid" ] && continue
   for s in "${ssids[@]}"; do [ "$s" = "$ssid" ] && continue 2; done   # skip duplicates
-  mark=" "; [ "$inuse" = "*" ] && { mark="*"; current="$ssid"; }
+  mark=" "; [ "$ssid" = "$current" ] && mark="*"
   l=" "; [ -n "$security" ] && [ "$security" != "--" ] && l="$lock"
   labels+=("$(printf '%s %3s%%  %s  %s' "$mark" "$signal" "$l" "$ssid")")
   ssids+=("$ssid"); secure+=("$l")
@@ -38,7 +40,7 @@ if [ "$i" -lt "$n" ]; then
   if nmcli -t -f NAME connection show | grep -Fxq -- "$ssid"; then
     nmcli connection up id "$ssid" >/dev/null 2>&1 && note "Connected to $ssid" || note "Could not connect to $ssid"
   elif [ "${secure[$i]}" != " " ]; then
-    pw=$(fuzzel --dmenu --password --prompt-only 'password: ' --mesg "$ssid" --width 42 </dev/null) || exit
+    pw=$(fuzzel --dmenu --anchor top-right --x-margin 8 --y-margin 6 --password --prompt-only 'password: ' --mesg "$ssid" --width 42 </dev/null) || exit
     [ -z "$pw" ] && exit
     nmcli device wifi connect "$ssid" password "$pw" >/dev/null 2>&1 && note "Connected to $ssid" || note "Wrong password or could not connect to $ssid"
   else

@@ -37,7 +37,7 @@ if command -v powerprofilesctl >/dev/null; then
 fi
 
 i=$(printf '%s\n' "${lines[@]}" "${profiles[@]}" \
-  | fuzzel --dmenu --index --width 42 --prompt 'battery: ' --lines $(( n + ${#profiles[@]} ))) || exit
+  | fuzzel --dmenu --anchor top-right --x-margin 8 --y-margin 6 --index --width 42 --prompt 'battery: ' --lines $(( n + ${#profiles[@]} ))) || exit
 [ -z "$i" ] && exit
 if [ "$i" -ge "$n" ]; then
   p=${profiles[$(( i - n ))]#* Profile: }
