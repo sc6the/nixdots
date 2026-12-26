@@ -139,6 +139,7 @@ environment.systemPackages = with pkgs; [
 	brightnessctl
 	librewolf
 	fastfetch
+	libnotify   # notify-send
 	btop
 
 	# yazi preview/search helpers (only run on demand)
