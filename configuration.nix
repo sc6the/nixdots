@@ -126,6 +126,35 @@ systemd.user.services.swayidle = {
 	};
 };
 
+# Spotify's own headless player. spotify-player only controls it: its built-in
+# playback is refused by Spotify ("audio key error").
+# Builds stop working 90 days after they were made. Until the channel has a newer
+# one, use 2.1.1 (works until about 2027-03-22). After that: update the channel.
+nixpkgs.overlays = [ (final: prev: {
+	soloist = if lib.versionAtLeast prev.soloist.version "2.1.1" then prev.soloist
+		else prev.soloist.overrideAttrs {
+			version = "2.1.1";
+			src = prev.fetchurl {
+				url = "https://web.archive.org/web/20261223084946id_/https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz";
+				hash = "sha256-f/leuzZQGHoHdBBvbENyT+oXQSYHa37olYZZrXZ18YY=";
+			};
+		};
+}) ];
+systemd.user.services.soloist = {
+	description = "Spotify Soloist (playback for spotify-player)";
+	wantedBy = [ "graphical-session.target" ];
+	partOf = [ "graphical-session.target" ];
+	after = [ "graphical-session.target" "pipewire.service" ];
+	startLimitIntervalSec = 120;
+	startLimitBurst = 5;
+	serviceConfig = {
+		ExecStart = "${pkgs.soloist}/bin/soloist --device-name nixos --initial-volume 70";
+		Restart = "on-failure";
+		RestartSec = 5;
+		RestartPreventExitStatus = 10;   # 10 = build expired
+	};
+};
+
 # Monochrome bash prompt:  [simon@nixos:~]$
 # user@host bold white, path light grey, brackets dark grey,
 # "$" white (muted red after a failed command), "#" for root
@@ -224,6 +253,9 @@ environment.systemPackages = with pkgs; [
 	libnotify   # notify-send
 	jocalsend   # LocalSend in the terminal (TUI)
 	btop
+	spotify-player   # Spotify remote in the terminal, run: spotify_player
+	soloist   # plays the music for spotify-player (user service above)
+	playerctl   # media keys (bound in niri)
 
 	# yazi preview/search helpers (only run on demand)
 	ffmpegthumbnailer

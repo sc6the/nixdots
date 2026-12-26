@@ -1,0 +1,33 @@
+# Monochrome + muted accents. The names are the terminal's own colours, so this
+# follows the palette in foot.ini:
+# BrightWhite #ffffff  White #bbbbbb  BrightBlack #555555  Black #000000
+# Red #b56c6c  Green #7f9f7f
+
+[[themes]]
+name = "mono"
+
+[themes.component_style]
+block_title  = { fg = "BrightWhite", modifiers = ["Bold"] }
+border       = { fg = "BrightBlack" }
+table_header = { fg = "White", modifiers = ["Bold"] }
+selection    = { fg = "Black", bg = "BrightWhite", modifiers = ["Bold"] }
+secondary_row = {}
+page_desc     = { fg = "BrightWhite", modifiers = ["Bold"] }
+playlist_desc = { fg = "BrightBlack" }
+
+playback_status   = { fg = "BrightWhite", modifiers = ["Bold"] }
+playback_track    = { fg = "BrightWhite", modifiers = ["Bold"] }
+playback_artists  = { fg = "White" }
+playback_album    = { fg = "White" }
+playback_genres   = { fg = "BrightBlack", modifiers = ["Italic"] }
+playback_metadata = { fg = "BrightBlack" }
+playback_progress_bar          = { fg = "BrightWhite", bg = "#222222" }
+playback_progress_bar_unfilled = { fg = "BrightBlack", bg = "#222222" }
+
+# The only accents: playing and liked
+current_playing = { fg = "Green", modifiers = ["Bold"] }
+like            = { fg = "Red" }
+
+lyrics_played  = { fg = "BrightBlack" }
+lyrics_playing = { fg = "BrightWhite", modifiers = ["Bold"] }
+visualization  = { low = "BrightBlack", mid = "White", high = "BrightWhite" }

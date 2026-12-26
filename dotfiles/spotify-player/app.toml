@@ -1,0 +1,16 @@
+# Only what differs from the defaults, see
+# https://github.com/aome510/spotify-player/blob/master/docs/config.md
+theme = "mono"
+border_type = "Plain"            # square corners
+progress_bar_type = "Rectangle"
+
+# Own Spotify app, so requests don't share the default ID's rate limit (429 errors).
+# Not a secret. Its redirect URI must be http://127.0.0.1:8989/login
+client_id = "66ca04e405f64a139cb5aaf4f3fda8a0"
+
+# Remote control only: the sound comes from Soloist (see configuration.nix),
+# which shows up as the device "nixos". Press D to pick it.
+enable_streaming = "Never"
+
+# MPRIS, so the media keys (playerctl in niri) work
+enable_media_control = true

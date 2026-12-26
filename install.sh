@@ -13,7 +13,7 @@ link() {   # link <file in dotfiles/> <target>
 	ln -sfn "$dots/$1" "$2"
 }
 
-for app in fastfetch foot fuzzel gtk-3.0 gtk-4.0 imv mako mpv swaylock waybar yazi zathura; do
+for app in fastfetch foot fuzzel gtk-3.0 gtk-4.0 imv mako mpv spotify-player swaylock waybar yazi zathura; do
 	link "$app" ~/.config/"$app"
 done
 link niri/config.kdl ~/.config/niri/config.kdl
