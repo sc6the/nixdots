@@ -76,6 +76,7 @@ environment.systemPackages = with pkgs; [
 	wl-clipboard
 	brightnessctl
 	librewolf
+	fastfetch
 	mpv
 	imv
 	zathura
