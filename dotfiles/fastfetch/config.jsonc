@@ -1,10 +1,14 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-  // Compact, monochrome: small NixOS logo, icon keys, palette dots at the bottom
+  // Compact, monochrome: Chika on the NixOS snowflake, icon keys, palette dots.
+  // fastfetch draws the first frame; the `fetch` command then animates it in place.
+  // Keep width/height in sync with LOGO_W/LOGO_H in configuration.nix (fetch script).
   "logo": {
-    "source": "NixOS_small",
-    "color": { "1": "white", "2": "bright_black", "3": "white", "4": "bright_black", "5": "white", "6": "bright_black" },
-    "padding": { "top": 1, "right": 2 }
+    "type": "sixel",
+    "source": "~/.config/fastfetch/nixos-chika.gif",
+    "width": 20,
+    "height": 11,
+    "padding": { "top": 1, "left": 1, "right": 2 }
   },
   "display": {
     "separator": "  ",

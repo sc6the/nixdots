@@ -96,6 +96,35 @@ environment.systemPackages = with pkgs; [
 	brightnessctl
 	librewolf
 	fastfetch
+	chafa
+	# `fetch`: fastfetch, then play the logo GIF in place (Ctrl+C to stop early)
+	(writeShellScriptBin "fetch" ''
+		GIF="$HOME/.config/fastfetch/nixos-chika.gif"
+		LOGO_W=20 LOGO_H=11 PAD_TOP=1 PAD_LEFT=1
+		SECONDS_TO_PLAY="''${FETCH_SECONDS:-4}"
+
+		${fastfetch}/bin/fastfetch "$@" || exit
+		# Only animate on a real terminal, and only if the GIF exists
+		[ -t 1 ] && [ -f "$GIF" ] || exit 0
+
+		# Output height = taller of the info column and the logo
+		info=$(${fastfetch}/bin/fastfetch --pipe true -l none "$@" | wc -l)
+		logo=$(( PAD_TOP + LOGO_H ))
+		total=$(( info > logo ? info : logo ))
+
+		printf '\e[?25l'                               # hide cursor while playing
+		printf '\e[%dA\r' "$(( total - PAD_TOP ))"     # jump to the logo's top-left
+		[ "$PAD_LEFT" -gt 0 ] && printf '\e[%dC' "$PAD_LEFT"
+		finish() {
+			rest=$(( total - PAD_TOP - LOGO_H ))
+			[ "$rest" -gt 0 ] && printf '\e[%dB' "$rest"   # (CSI 0 B would still move 1)
+			printf '\r\e[?25h'
+		}
+		trap 'finish; exit 0' INT
+		${chafa}/bin/chafa -f sixels --size "''${LOGO_W}x''${LOGO_H}" --exact-size on \
+			--relative on --animate on --duration "$SECONDS_TO_PLAY" "$GIF" 2>/dev/null
+		finish                                         # back below the output
+	'')
 	btop
 
 	# yazi preview/search helpers (only run on demand)
