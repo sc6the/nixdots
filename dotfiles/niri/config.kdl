@@ -323,6 +323,23 @@ window-rule {
     default-column-width {}
 }
 
+// Background blur (used behind translucent windows like foot).
+// More passes/offset = stronger blur. Saturation 1.0 keeps greys grey.
+blur {
+    passes 3
+    offset 3.0
+    noise 0.02
+    saturation 1.0
+}
+
+// Blur behind foot's 80% background
+window-rule {
+    match app-id="^foot$"
+    background-effect {
+        blur true
+    }
+}
+
 // All windows fully opaque; don't fill the area behind windows with the border colour.
 window-rule {
     opacity 1.0
