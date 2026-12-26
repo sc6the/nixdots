@@ -18,7 +18,7 @@ for app in fastfetch foot fuzzel gtk-3.0 gtk-4.0 imv mako mpv swaylock waybar ya
 done
 link niri/config.kdl ~/.config/niri/config.kdl
 link btop/mono.theme ~/.config/btop/themes/mono.theme
-link wallpapers/uranus.jpg ~/Pictures/wallpaper.jpg
+link wallpapers/nix-lain.png ~/Pictures/wallpaper.jpg
 
 # btop rewrites its own config, so only set the theme in it
 btop=~/.config/btop/btop.conf

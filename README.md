@@ -30,3 +30,4 @@ LibreWolf theme and package. Everything else is read straight from here.
 - LibreWolf look based on [dacctal's daccfiles](https://git.symlinx.net/daccfiles)
 - Cursor: Posy's Cursor by Michiel de Boer (CC BY-NC 4.0)
 - Wallpapers from wallhaven: [uranus](https://wallhaven.cc/w/mlr3x1), [lain](https://wallhaven.cc/w/5yp939)
+- `nix-lain.png` is a dithered black/white edit of [this NixOS wallpaper](https://wallhaven.cc/w/pkrqze) and [this Lain one](https://wallhaven.cc/w/gwp2w3)
