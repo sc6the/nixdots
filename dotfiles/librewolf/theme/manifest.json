@@ -1,0 +1,35 @@
+{
+  "manifest_version": 2,
+  "version": "1.0",
+  "name": "mono",
+  "description": "Monochrome theme, based on caelus from dacctal's dotfiles",
+  "browser_specific_settings": { "gecko": { "id": "mono-theme@nixos.local" } },
+  "theme": {
+    "images": {},
+    "properties": { "color_scheme": "dark", "content_color_scheme": "dark" },
+    "colors": {
+      "toolbar": "rgb(0, 0, 0)",
+      "toolbar_text": "rgb(255, 255, 255)",
+      "frame": "rgb(0, 0, 0)",
+      "tab_background_text": "rgb(187, 187, 187)",
+      "toolbar_field": "rgb(0, 0, 0)",
+      "toolbar_field_text": "rgb(255, 255, 255)",
+      "toolbar_field_border": "rgb(85, 85, 85)",
+      "toolbar_field_border_focus": "rgb(255, 255, 255)",
+      "toolbar_field_highlight": "rgb(255, 255, 255)",
+      "toolbar_field_highlight_text": "rgb(0, 0, 0)",
+      "tab_line": "rgb(255, 255, 255)",
+      "popup": "rgb(0, 0, 0)",
+      "popup_text": "rgb(255, 255, 255)",
+      "popup_border": "rgb(85, 85, 85)",
+      "popup_highlight": "rgb(255, 255, 255)",
+      "popup_highlight_text": "rgb(0, 0, 0)",
+      "sidebar": "rgb(0, 0, 0)",
+      "sidebar_text": "rgb(255, 255, 255)",
+      "sidebar_border": "rgb(51, 51, 51)",
+      "ntp_background": "rgb(0, 0, 0)",
+      "ntp_text": "rgb(255, 255, 255)",
+      "tab_loading": "rgb(255, 255, 255)"
+    }
+  }
+}

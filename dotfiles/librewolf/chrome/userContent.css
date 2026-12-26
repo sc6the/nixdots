@@ -1,0 +1,194 @@
+/* From dacctal/daccfiles, recoloured to the system palette */
+@-moz-document url-prefix("about:") {
+	body {
+		background-color: #000000 !important;
+		color: #ffffff !important;
+	}
+
+	* {
+		border-radius: 0px !important;
+	}
+
+	button:hover, .button:hover {
+		background-color: #ffffff !important;
+		color: #000000 !important;
+	}
+
+	* {
+		--text-color:							#ffffff !important;
+		--color-accent-primary:					light-dark(#ffffff55, #ffffff) !important;
+		--color-accent-secondary:				light-dark(#bbbbbb55, #bbbbbb) !important;
+	}
+
+	* {
+		--color-blue-0:  #7c8fa6 !important;
+		--color-blue-10: #7c8fa6 !important;
+		--color-blue-20: #7c8fa6 !important;
+		--color-blue-30: #7c8fa6 !important;
+		--color-blue-40: #7c8fa6 !important;
+		--color-blue-50: #7c8fa6 !important;
+		--color-blue-60: #7c8fa6 !important;
+		--color-blue-70: #7c8fa6 !important;
+		--color-blue-80: #7c8fa6 !important;
+		--color-blue-90: #7c8fa6 !important;
+		--color-cyan-0:  #7aa3a3 !important;
+		--color-cyan-10: #7aa3a3 !important;
+		--color-cyan-20: #7aa3a3 !important;
+		--color-cyan-30: #7aa3a3 !important;
+		--color-cyan-40: #7aa3a3 !important;
+		--color-cyan-50: #7aa3a3 !important;
+		--color-cyan-60: #7aa3a3 !important;
+		--color-cyan-70: #7aa3a3 !important;
+		--color-cyan-80: #7aa3a3 !important;
+		--color-cyan-90: #7aa3a3 !important;
+		--color-gray-0:  #fcfcfc !important;
+		--color-gray-05: #f7f7f7 !important;
+		--color-gray-10: #eeeeee !important;
+		--color-gray-15: #e3e3e3 !important;
+		--color-gray-20: #d6d6d6 !important;
+		--color-gray-25: #c7c7c7 !important;
+		--color-gray-30: #bbbbbb !important;
+		--color-gray-35: #a5a5a5 !important;
+		--color-gray-40: #939393 !important;
+		--color-gray-45: #808080 !important;
+		--color-gray-50: #666666 !important;
+		--color-gray-55: #555555 !important;
+		--color-gray-60: #404040 !important;
+		--color-gray-65: #303030 !important;
+		--color-gray-70: #222222 !important;
+		--color-gray-75: #1a1a1a !important;
+		--color-gray-80: #141414 !important;
+		--color-gray-85: #111111 !important;
+		--color-gray-90: #0a0a0a !important;
+		--color-green-0:  #7f9f7f !important;
+		--color-green-10: #7f9f7f !important;
+		--color-green-20: #7f9f7f !important;
+		--color-green-30: #7f9f7f !important;
+		--color-green-40: #7f9f7f !important;
+		--color-green-50: #7f9f7f !important;
+		--color-green-60: #7f9f7f !important;
+		--color-green-70: #7f9f7f !important;
+		--color-green-80: #7f9f7f !important;
+		--color-green-90: #7f9f7f !important;
+		--color-orange-0:  #bbbbbb !important;
+		--color-orange-10: #bbbbbb !important;
+		--color-orange-20: #bbbbbb !important;
+		--color-orange-30: #bbbbbb !important;
+		--color-orange-40: #bbbbbb !important;
+		--color-orange-50: #bbbbbb !important;
+		--color-orange-60: #bbbbbb !important;
+		--color-orange-70: #bbbbbb !important;
+		--color-orange-80: #bbbbbb !important;
+		--color-orange-90: #bbbbbb !important;
+		--color-pink-0:  #bbbbbb !important;
+		--color-pink-10: #bbbbbb !important;
+		--color-pink-20: #bbbbbb !important;
+		--color-pink-30: #bbbbbb !important;
+		--color-pink-40: #bbbbbb !important;
+		--color-pink-50: #bbbbbb !important;
+		--color-pink-60: #bbbbbb !important;
+		--color-pink-70: #bbbbbb !important;
+		--color-pink-80: #bbbbbb !important;
+		--color-pink-90: #bbbbbb !important;
+		--color-purple-0:  #bbbbbb !important;
+		--color-purple-10: #bbbbbb !important;
+		--color-purple-20: #bbbbbb !important;
+		--color-purple-30: #bbbbbb !important;
+		--color-purple-40: #bbbbbb !important;
+		--color-purple-50: #bbbbbb !important;
+		--color-purple-60: #bbbbbb !important;
+		--color-purple-70: #bbbbbb !important;
+		--color-purple-80: #bbbbbb !important;
+		--color-purple-90: #bbbbbb !important;
+		--color-red-0:  #b56c6c !important;
+		--color-red-10: #b56c6c !important;
+		--color-red-20: #b56c6c !important;
+		--color-red-30: #b56c6c !important;
+		--color-red-40: #b56c6c !important;
+		--color-red-50: #b56c6c !important;
+		--color-red-60: #b56c6c !important;
+		--color-red-70: #b56c6c !important;
+		--color-red-80: #b56c6c !important;
+		--color-red-90: #b56c6c !important;
+		--color-violet-0:  #bbbbbb !important;
+		--color-violet-10: #bbbbbb !important;
+		--color-violet-20: #bbbbbb !important;
+		--color-violet-30: #bbbbbb !important;
+		--color-violet-40: #bbbbbb !important;
+		--color-violet-50: #bbbbbb !important;
+		--color-violet-60: #bbbbbb !important;
+		--color-violet-70: #bbbbbb !important;
+		--color-violet-80: #bbbbbb !important;
+		--color-violet-90: #bbbbbb !important;
+		--color-violet-desaturated-0:  #bbbbbb !important;
+		--color-violet-desaturated-10: #bbbbbb !important;
+		--color-violet-desaturated-20: #bbbbbb !important;
+		--color-violet-desaturated-30: #bbbbbb !important;
+		--color-violet-desaturated-40: #bbbbbb !important;
+		--color-violet-desaturated-50: #bbbbbb !important;
+		--color-violet-desaturated-60: #bbbbbb !important;
+		--color-violet-desaturated-70: #bbbbbb !important;
+		--color-violet-desaturated-80: #bbbbbb !important;
+		--color-violet-desaturated-90: #bbbbbb !important;
+		--color-yellow-0:  #b8a978 !important;
+		--color-yellow-10: #b8a978 !important;
+		--color-yellow-20: #b8a978 !important;
+		--color-yellow-30: #b8a978 !important;
+		--color-yellow-40: #b8a978 !important;
+		--color-yellow-50: #b8a978 !important;
+		--color-yellow-60: #b8a978 !important;
+		--color-yellow-70: #b8a978 !important;
+		--color-yellow-80: #b8a978 !important;
+		--color-yellow-90: #b8a978 !important;
+	}
+
+	* {
+		--background-color-box:					#111111 !important;
+		--background-color-box-info:			#111111 !important;
+		--background-color-information:		    #222222 !important;
+		--background-color-canvas:				#000000 !important;
+		--border-color:							#555555 !important;
+		--border-color-deemphasized:			#555555 !important;
+		--button-background-color-muted:		#222222 !important;
+		--button-text-color-ghost-disabled:		#555555 !important;
+		--button-border:						2px solid var(--border-color) !important;
+		--table-row-background-color-alternate:	#111111 !important;
+		--text-color-accent-primary-selected:	var(--text-color) !important;
+	}
+
+	* {
+		--table-background-color:			var(--background-color-box) !important;
+		--table-border-color:				var(--border-color) !important;
+		--table-header-background-color:	#222222 !important;
+		--table-row-background-color:		var(--background-color-canvas) !important;
+	}
+}
+
+/* Sidebery (sidebery-sidebar.css upstream). Applied here instead of pasting it
+   into the add-on: "#root.root" only exists on its pages. */
+@-moz-document url-prefix("moz-extension://") {
+#root.root {--tabs-height: 36px !important;}
+#root.root {--tabs-inner-gap: 8px !important;}
+#root.root {--tabs-margin: 4px !important;}
+#root.root {--tabs-font: 14px "JetBrainsMono Nerd Font", sans-serif !important;}
+#root.root {--tabs-count-font: 14px "JetBrainsMono Nerd Font", sans-serif !important;}
+#root.root {--general-margin: 4px !important;}
+#root.root {--general-border-radius: 0px !important;}
+
+.Tab[data-active="true"] .body {
+	border: 2px solid #ffffff !important;
+	border-radius: 0px;
+}
+
+.NavigationBar .main-items .nav-item[data-class="panel"] .name-box {
+	border-width: 2px !important;
+}
+
+#root[data-act-el-color-scheme="dark"] {
+	--active-el-shadow: none;
+}
+
+.NavigationBar .nav-item[data-active="true"] {
+	border: 1px solid #ffffff !important;
+}
+}
