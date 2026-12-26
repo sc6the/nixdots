@@ -290,10 +290,10 @@ hotkey-overlay {
 // After enabling or disabling this, you need to restart the apps for this to take effect.
 prefer-no-csd
 
-// "+" crosshair cursor (custom Plus-Ice theme, built in configuration.nix)
+// Posy's monochrome cursor (installed in configuration.nix)
 cursor {
-    xcursor-theme "Plus-Ice"
-    xcursor-size 20
+    xcursor-theme "Posy_Cursor_Mono"
+    xcursor-size 32
 }
 
 // You can change the path where screenshots are saved.
