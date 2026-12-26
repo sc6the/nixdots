@@ -31,6 +31,6 @@
     { "type": "memory",   "key": "", "format": "{used} / {total}" },
     { "type": "battery",  "key": "", "format": "{capacity}" },
     { "type": "uptime",   "key": "" },
-    { "type": "colors", "key": " ", "symbol": "circle", "block": { "range": [1, 7] } }
+    { "type": "custom", "key": " ", "format": "{#38;2;85;85;85}● {#38;2;187;187;187}● {#38;2;255;255;255}●" }
   ]
 }
