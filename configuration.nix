@@ -99,31 +99,33 @@ environment.systemPackages = with pkgs; [
 	chafa
 	# `fetch`: fastfetch, then play the logo GIF in place (Ctrl+C to stop early)
 	(writeShellScriptBin "fetch" ''
+		# fastfetch prints the info next to a blank 24x11 block (see its config),
+		# then chafa plays the GIF inside that block. Ctrl+C stops it early.
 		GIF="$HOME/.config/fastfetch/nixos-chika.gif"
-		LOGO_W=20 LOGO_H=11 PAD_TOP=1 PAD_LEFT=1
+		LOGO_W=24 LOGO_H=11 PAD_TOP=1 PAD_LEFT=1
 		SECONDS_TO_PLAY="''${FETCH_SECONDS:-4}"
 
 		${fastfetch}/bin/fastfetch "$@" || exit
 		# Only animate on a real terminal, and only if the GIF exists
-		[ -t 1 ] && [ -f "$GIF" ] || exit 0
+		[ -t 0 ] && [ -t 1 ] && [ -f "$GIF" ] || exit 0
 
-		# Output height = taller of the info column and the logo
-		info=$(${fastfetch}/bin/fastfetch --pipe true -l none "$@" | wc -l)
-		logo=$(( PAD_TOP + LOGO_H ))
-		total=$(( info > logo ? info : logo ))
+		# Ask the terminal where the cursor is (the line below fastfetch's output)
+		old_stty=$(stty -g)
+		stty -echo -icanon
+		printf '\e[6n' > /dev/tty
+		IFS= read -rs -d R -t 1 reply < /dev/tty
+		stty "$old_stty"
+		end_row=''${reply#*[}; end_row=''${end_row%;*}
+		case "$end_row" in ""|*[!0-9]*) exit 0 ;; esac
 
-		printf '\e[?25l'                               # hide cursor while playing
-		printf '\e[%dA\r' "$(( total - PAD_TOP ))"     # jump to the logo's top-left
-		[ "$PAD_LEFT" -gt 0 ] && printf '\e[%dC' "$PAD_LEFT"
-		finish() {
-			rest=$(( total - PAD_TOP - LOGO_H ))
-			[ "$rest" -gt 0 ] && printf '\e[%dB' "$rest"   # (CSI 0 B would still move 1)
-			printf '\r\e[?25h'
-		}
+		top_row=$(( end_row - LOGO_H ))     # first row of the blank block
+		finish() { printf '\e[%d;1H\e[?25h' "$end_row"; }
 		trap 'finish; exit 0' INT
-		${chafa}/bin/chafa -f sixels --size "''${LOGO_W}x''${LOGO_H}" --exact-size on \
+
+		printf '\e[?25l\e[%d;%dH' "$top_row" "$(( PAD_LEFT + 1 ))"
+		${chafa}/bin/chafa -f sixels --size "''${LOGO_W}x''${LOGO_H}" \
 			--relative on --animate on --duration "$SECONDS_TO_PLAY" "$GIF" 2>/dev/null
-		finish                                         # back below the output
+		finish
 	'')
 	btop
 
