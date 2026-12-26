@@ -111,6 +111,37 @@ fonts.fontconfig.defaultFonts = {
 	emoji     = [ "Noto Color Emoji" ];
 };
 
+# Login screen: ly (terminal greeter) with monochrome matrix rain
+services.displayManager.ly = {
+	enable = true;
+	x11Support = false;   # Wayland only, keeps it lighter
+	settings = {
+		animation = "matrix";
+		cmatrix_fg = "0x00808080";        # grey trails
+		cmatrix_head_col = "0x01FFFFFF";  # bold white heads
+
+		fg = "0x00FFFFFF";
+		bg = "0x00000000";
+		border_fg = "0x00FFFFFF";
+		error_fg = "0x01FFFFFF";
+		blank_box = true;     # solid black box so rain doesn't run through it
+		hide_borders = false; # keep the white outline
+
+		default_input = "password";   # cursor starts in the password field
+		save_file_dir = "/var/lib/ly"; # remember last user + session
+		asterisk = "0x2022";          # bullet points instead of *
+		shell = false;                # hide the "shell" session entry
+
+		# minimal corners: only the shutdown/reboot hints
+		corner_top_left = "shutdown,restart";
+		corner_top_right = "";
+		corner_bottom_left = "";
+		corner_bottom_right = "";
+	};
+};
+services.displayManager.defaultSession = "niri";
+systemd.tmpfiles.rules = [ "d /var/lib/ly 0755 root root -" ];
+
 # GTK apps read their UI font from dconf, not fontconfig
 programs.dconf.enable = true;
 programs.dconf.profiles.user.databases = [{
