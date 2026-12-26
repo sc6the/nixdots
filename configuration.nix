@@ -102,6 +102,25 @@ fonts.packages = with pkgs; [
 	nerd-fonts.jetbrains-mono
 ];
 
+# Make the Nerd Font the system default for every font category
+# (emoji still fall back to Noto Color Emoji)
+fonts.fontconfig.defaultFonts = {
+	sansSerif = [ "JetBrainsMono Nerd Font" ];
+	serif     = [ "JetBrainsMono Nerd Font" ];
+	monospace = [ "JetBrainsMono Nerd Font Mono" ];
+	emoji     = [ "Noto Color Emoji" ];
+};
+
+# GTK apps read their UI font from dconf, not fontconfig
+programs.dconf.enable = true;
+programs.dconf.profiles.user.databases = [{
+	settings."org/gnome/desktop/interface" = {
+		font-name = "JetBrainsMono Nerd Font 11";
+		document-font-name = "JetBrainsMono Nerd Font 11";
+		monospace-font-name = "JetBrainsMono Nerd Font Mono 11";
+	};
+}];
+
 # Hibernation: resume from the disk swap partition
 boot.resumeDevice = "/dev/disk/by-uuid/9202d639-eecc-46a9-9f2f-2ec655708daf";
 
