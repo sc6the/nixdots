@@ -68,6 +68,15 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 programs.niri.enable = true;
+
+# Shell shortcuts
+environment.shellAliases = {
+	rebuild  = "sudo nixos-rebuild switch";
+	reload   = "sudo nixos-rebuild switch";
+	ff       = "fastfetch";
+	neofetch = "fastfetch";
+	c        = "clear";
+};
 # LocalSend (AirDrop-style file sharing); opens port 53317 so other devices can send to you
 programs.localsend = { enable = true; openFirewall = true; };
 programs.neovim = { enable = true; defaultEditor = true; };
