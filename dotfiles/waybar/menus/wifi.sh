@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # Wi-Fi menu (fuzzel): pick a network, disconnect, toggle Wi-Fi.
+
+source "$(dirname "$(readlink -f "$0")")/toggle.sh"
+toggle_menu wifi
 # Known networks connect directly; new secured ones ask for the password.
 
-menu() { fuzzel --dmenu --anchor top-right --x-margin 8 --y-margin 6 --index --width 42 --prompt "$1" --lines "$2" ${3:+--mesg "$3"}; }
+menu() { fuzzel --dmenu --keyboard-focus=on-demand --anchor top-right --x-margin 8 --y-margin 6 --index --width 42 --prompt "$1" --lines "$2" ${3:+--mesg "$3"}; }
 note() { notify-send -u low "Wi-Fi" "$1" 2>/dev/null; }
 
 if [ "$(nmcli -t -f WIFI radio)" != enabled ]; then
@@ -40,7 +43,7 @@ if [ "$i" -lt "$n" ]; then
   if nmcli -t -f NAME connection show | grep -Fxq -- "$ssid"; then
     nmcli connection up id "$ssid" >/dev/null 2>&1 && note "Connected to $ssid" || note "Could not connect to $ssid"
   elif [ "${secure[$i]}" != " " ]; then
-    pw=$(fuzzel --dmenu --anchor top-right --x-margin 8 --y-margin 6 --password --prompt-only 'password: ' --mesg "$ssid" --width 42 </dev/null) || exit
+    pw=$(fuzzel --dmenu --keyboard-focus=on-demand --anchor top-right --x-margin 8 --y-margin 6 --password --prompt-only 'password: ' --mesg "$ssid" --width 42 </dev/null) || exit
     [ -z "$pw" ] && exit
     nmcli device wifi connect "$ssid" password "$pw" >/dev/null 2>&1 && note "Connected to $ssid" || note "Wrong password or could not connect to $ssid"
   else

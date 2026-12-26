@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Audio menu (fuzzel): pick output device, mute, quick volume, mic mute.
 
-menu() { fuzzel --dmenu --anchor top-right --x-margin 8 --y-margin 6 --index --width 42 --prompt "$1" --lines "$2" ${3:+--mesg "$3"}; }
+source "$(dirname "$(readlink -f "$0")")/toggle.sh"
+toggle_menu audio
+
+menu() { fuzzel --dmenu --keyboard-focus=on-demand --anchor top-right --x-margin 8 --y-margin 6 --index --width 42 --prompt "$1" --lines "$2" ${3:+--mesg "$3"}; }
 
 # Sinks from `wpctl status`: lines between "Sinks:" and the next section, Audio block only
 ids=() names=()

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # Battery menu (fuzzel): shows charge, state, time left and health.
+
+source "$(dirname "$(readlink -f "$0")")/toggle.sh"
+toggle_menu battery
 # If power-profiles-daemon is installed, it also lets you switch profiles.
 
 B=/sys/class/power_supply/BAT0
@@ -37,7 +40,7 @@ if command -v powerprofilesctl >/dev/null; then
 fi
 
 i=$(printf '%s\n' "${lines[@]}" "${profiles[@]}" \
-  | fuzzel --dmenu --anchor top-right --x-margin 8 --y-margin 6 --index --width 42 --prompt 'battery: ' --lines $(( n + ${#profiles[@]} ))) || exit
+  | fuzzel --dmenu --keyboard-focus=on-demand --anchor top-right --x-margin 8 --y-margin 6 --index --width 42 --prompt 'battery: ' --lines $(( n + ${#profiles[@]} ))) || exit
 [ -z "$i" ] && exit
 if [ "$i" -ge "$n" ]; then
   p=${profiles[$(( i - n ))]#* Profile: }
