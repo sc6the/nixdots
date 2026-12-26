@@ -1,11 +1,13 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   // Compact, monochrome: Chika on the NixOS snowflake, icon keys, palette dots.
-  // fastfetch leaves a blank 24x11 block; the `fetch` command plays the GIF in it.
-  // Keep the block size in sync with LOGO_W/LOGO_H in configuration.nix (fetch script).
+  // Square image drawn with sixel (foot supports it). A terminal cell is about
+  // twice as tall as it is wide, so 22 columns x 10 rows comes out roughly square.
   "logo": {
-    "type": "data",
-    "source": "                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        ",
+    "type": "sixel",
+    "source": "~/.config/fastfetch/nixos-chika.png",
+    "width": 22,
+    "height": 10,
     "padding": { "top": 1, "left": 1, "right": 2 }
   },
   "display": {
