@@ -146,7 +146,7 @@ programs.bash.promptInit = ''
 # Cursor (niri also sets it, see config.kdl)
 environment.sessionVariables = {
 	XCURSOR_THEME = "Plus-Ice";
-	XCURSOR_SIZE = "24";
+	XCURSOR_SIZE = "20";
 	# nmtui (newt) in black/white instead of blue/red
 	NEWT_COLORS = lib.concatStringsSep ";" [
 		"root=white,black" "border=white,black" "window=white,black" "shadow=black,black"
@@ -209,16 +209,31 @@ programs.yazi = {
 security.pam.services.swaylock = {};
 
 environment.systemPackages = with pkgs; [
-	# "+" cursor theme Plus-Ice: white sharp Bibata with the normal pointer
-	# swapped for its crosshair (text I-beam, resize arrows, link hand unchanged)
-	(runCommand "plus-ice-cursor" { } ''
+	# "+" cursor theme Plus-Ice: white sharp Bibata, with the normal pointer
+	# replaced by a small solid plus (14px incl. 1px black outline, no centre gap)
+	(runCommand "plus-ice-cursor" { nativeBuildInputs = [ imagemagick xcursorgen ]; } ''
 		mkdir -p $out/share/icons
 		cp -r ${bibata-cursors}/share/icons/Bibata-Original-Ice $out/share/icons/Plus-Ice
 		chmod -R u+w $out/share/icons/Plus-Ice
 		cd $out/share/icons/Plus-Ice
 		sed -i 's/^Name=.*/Name=Plus-Ice/' index.theme
+
+		# Draw at 1x, 2x and 3x: black plus underneath, white plus on top
+		tmp=$(mktemp -d)
+		for k in 1 2 3; do
+			r() { echo "rectangle $(($1*k)),$(($2*k)) $((($3+1)*k-1)),$((($4+1)*k-1))"; }
+			magick -size $((16*k))x$((16*k)) xc:none +antialias \
+				-fill black -draw "$(r 6 1 9 14)" -draw "$(r 1 6 14 9)" \
+				-fill white -draw "$(r 7 2 8 13)" -draw "$(r 2 7 13 8)" \
+				PNG32:$tmp/plus$k.png
+			echo "$((20*k)) $((8*k)) $((8*k)) plus$k.png" >> $tmp/plus.cfg
+		done
+
 		cd cursors
-		for n in default left_ptr arrow top_left_arrow; do rm -f $n; ln -s crosshair $n; done
+		rm -f default left_ptr arrow top_left_arrow crosshair
+		xcursorgen -p $tmp $tmp/plus.cfg default
+		for n in left_ptr arrow top_left_arrow crosshair; do ln -s default $n; done
+		mkdir -p $out/preview && cp $tmp/plus1.png $out/preview/
 	'')
 	foot
 	fuzzel
@@ -305,7 +320,7 @@ programs.dconf.profiles.user.databases = [{
 		document-font-name = "JetBrainsMono Nerd Font 11";
 		monospace-font-name = "JetBrainsMono Nerd Font Mono 11";
 		cursor-theme = "Plus-Ice";
-		cursor-size = lib.gvariant.mkInt32 24;
+		cursor-size = lib.gvariant.mkInt32 20;
 		# Dark mode for GTK4/libadwaita apps, Adwaita-dark for GTK3,
 		# and LibreWolf/websites that respect prefers-color-scheme
 		color-scheme = "prefer-dark";
