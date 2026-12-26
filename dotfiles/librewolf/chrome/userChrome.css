@@ -1,0 +1,62 @@
+/* Monochrome, square LibreWolf UI: black bars, white text, no rounding */
+:root {
+  --tab-border-radius: 0 !important;
+  --toolbarbutton-border-radius: 0 !important;
+  --border-radius-small: 0 !important;
+  --border-radius-medium: 0 !important;
+  --border-radius-large: 0 !important;
+  --border-radius-circle: 0 !important;
+  --arrowpanel-border-radius: 0 !important;
+  --panel-border-radius: 0 !important;
+  --urlbar-icon-border-radius: 0 !important;
+
+  --lwt-accent-color: #000000 !important;
+  --lwt-text-color: #ffffff !important;
+  --toolbar-bgcolor: #000000 !important;
+  --toolbar-color: #ffffff !important;
+  --toolbar-field-background-color: #000000 !important;
+  --toolbar-field-focus-background-color: #000000 !important;
+  --toolbar-field-color: #ffffff !important;
+  --toolbar-field-focus-color: #ffffff !important;
+  --toolbar-field-border-color: #555555 !important;
+  --toolbar-field-focus-border-color: #ffffff !important;
+  --toolbarbutton-hover-background: #222222 !important;
+  --toolbarbutton-active-background: #333333 !important;
+  --tab-selected-bgcolor: #000000 !important;
+  --tab-selected-textcolor: #ffffff !important;
+  --arrowpanel-background: #000000 !important;
+  --arrowpanel-color: #ffffff !important;
+  --arrowpanel-border-color: #ffffff !important;
+  --sidebar-background-color: #000000 !important;
+  --sidebar-text-color: #ffffff !important;
+  --focus-outline-color: #ffffff !important;
+  --color-accent-primary: #ffffff !important;
+  --chrome-content-separator-color: #333333 !important;
+}
+
+#navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar, #titlebar {
+  background: #000000 !important;
+  border: none !important;
+}
+
+/* Tabs: unselected grey text, selected white text with a white outline */
+.tabbrowser-tab { color: #bbbbbb !important; }
+.tab-background { border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.tabbrowser-tab[selected] { color: #ffffff !important; }
+.tabbrowser-tab[selected] .tab-background { outline: 1px solid #ffffff !important; outline-offset: -1px !important; }
+.tabbrowser-tab:hover:not([selected]) .tab-background { background: #111111 !important; }
+
+/* URL bar */
+#urlbar-background { border-radius: 0 !important; background: #000000 !important; border: 1px solid #555555 !important; }
+#urlbar[focused] #urlbar-background { border-color: #ffffff !important; }
+#urlbar-results .urlbarView-row { border-radius: 0 !important; }
+#urlbar-results .urlbarView-row[selected] { background: #ffffff !important; color: #000000 !important; }
+
+/* Menus and popups */
+menupopup, panel, .panel-arrowcontent, .menupopup-arrowscrollbox {
+  --panel-background: #000000 !important;
+  --panel-color: #ffffff !important;
+  --panel-border-color: #ffffff !important;
+  border-radius: 0 !important;
+}
+menuitem, menu, .subviewbutton { border-radius: 0 !important; }

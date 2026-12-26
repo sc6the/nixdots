@@ -1,0 +1,7 @@
+# Monochrome imv
+[options]
+background = 000000
+overlay_font = JetBrainsMono Nerd Font:10
+overlay_text_color = ffffff
+overlay_background_color = 000000
+overlay_background_alpha = cc

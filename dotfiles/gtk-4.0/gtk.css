@@ -1,0 +1,30 @@
+/* Monochrome + square for GTK4 / libadwaita apps */
+@define-color accent_color        #ffffff;
+@define-color accent_bg_color     #ffffff;
+@define-color accent_fg_color     #000000;
+@define-color window_bg_color     #000000;
+@define-color window_fg_color     #ffffff;
+@define-color view_bg_color       #000000;
+@define-color view_fg_color       #ffffff;
+@define-color headerbar_bg_color  #000000;
+@define-color headerbar_fg_color  #ffffff;
+@define-color headerbar_backdrop_color #000000;
+@define-color sidebar_bg_color    #0a0a0a;
+@define-color sidebar_fg_color    #ffffff;
+@define-color card_bg_color       #111111;
+@define-color card_fg_color       #ffffff;
+@define-color dialog_bg_color     #000000;
+@define-color dialog_fg_color     #ffffff;
+@define-color popover_bg_color    #000000;
+@define-color popover_fg_color    #ffffff;
+@define-color destructive_color   #b56c6c;
+@define-color destructive_bg_color #b56c6c;
+@define-color success_color       #7f9f7f;
+@define-color warning_color       #b8a978;
+@define-color error_color         #b56c6c;
+
+/* No rounding anywhere */
+* { border-radius: 0; -gtk-icon-shadow: none; }
+window, .background, dialog, popover > contents, .card, button, entry, menu, menuitem,
+headerbar, tooltip, scrollbar slider, switch, switch slider, checkbutton check,
+radiobutton radio, list row, notebook tab { border-radius: 0; }

@@ -143,6 +143,29 @@ programs.bash.promptInit = ''
 	fi
 '';
 
+# Cursor (niri also sets it, see config.kdl)
+environment.sessionVariables = {
+	XCURSOR_THEME = "Plus-Ice";
+	XCURSOR_SIZE = "24";
+	# nmtui (newt) in black/white instead of blue/red
+	NEWT_COLORS = lib.concatStringsSep ";" [
+		"root=white,black" "border=white,black" "window=white,black" "shadow=black,black"
+		"title=white,black" "button=black,white" "actbutton=black,white"
+		"compactbutton=white,black" "checkbox=white,black" "actcheckbox=black,white"
+		"entry=white,black" "disentry=gray,black" "label=white,black"
+		"listbox=white,black" "actlistbox=black,white" "sellistbox=white,black"
+		"actsellistbox=black,white" "textbox=white,black" "acttextbox=black,white"
+		"emptyscale=,black" "fullscale=,white" "helpline=white,black" "roottext=white,black"
+	];
+};
+
+# ls colours in greyscale: bold white folders, italic links, bright executables,
+# grey archives/media, struck-through broken links
+programs.bash.enableLsColors = false;
+programs.bash.interactiveShellInit = ''
+	export LS_COLORS='rs=0:di=1;97:ln=3;37:mh=0:pi=37:so=37:do=37:bd=37:cd=37:or=9;90:mi=9;90:su=7;97:sg=7;97:ca=0:tw=1;97:ow=1;97:st=1;97:ex=1;37:*.tar=90:*.tgz=90:*.zip=90:*.gz=90:*.xz=90:*.zst=90:*.7z=90:*.rar=90:*.jpg=90:*.jpeg=90:*.png=90:*.gif=90:*.webp=90:*.svg=90:*.mp4=90:*.mkv=90:*.webm=90:*.mp3=90:*.flac=90:*.ogg=90:*.pdf=90'
+'';
+
 # Shell shortcuts
 environment.shellAliases = {
 	rebuild  = "sudo nixos-rebuild switch";
@@ -153,7 +176,19 @@ environment.shellAliases = {
 };
 # LocalSend (AirDrop-style file sharing); opens port 53317 so other devices can send to you
 programs.localsend = { enable = true; openFirewall = true; };
-programs.neovim = { enable = true; defaultEditor = true; };
+programs.neovim = {
+	enable = true;
+	defaultEditor = true;
+	# Built-in monochrome "quiet" colour scheme on the terminal's black background
+	configure.customRC = ''
+		set termguicolors
+		set background=dark
+		colorscheme quiet
+		highlight Normal guibg=NONE ctermbg=NONE
+		highlight NonText guibg=NONE ctermbg=NONE
+		highlight EndOfBuffer guibg=NONE ctermbg=NONE
+	'';
+};
 programs.yazi = {
 	enable = true;
 	# The NixOS wrapper points yazi at a config dir in the Nix store, so
@@ -173,6 +208,17 @@ programs.yazi = {
 security.pam.services.swaylock = {};
 
 environment.systemPackages = with pkgs; [
+	# "+" cursor theme Plus-Ice: white sharp Bibata with the normal pointer
+	# swapped for its crosshair (text I-beam, resize arrows, link hand unchanged)
+	(runCommand "plus-ice-cursor" { } ''
+		mkdir -p $out/share/icons
+		cp -r ${bibata-cursors}/share/icons/Bibata-Original-Ice $out/share/icons/Plus-Ice
+		chmod -R u+w $out/share/icons/Plus-Ice
+		cd $out/share/icons/Plus-Ice
+		sed -i 's/^Name=.*/Name=Plus-Ice/' index.theme
+		cd cursors
+		for n in default left_ptr arrow top_left_arrow; do rm -f $n; ln -s crosshair $n; done
+	'')
 	foot
 	fuzzel
 	waybar
@@ -256,6 +302,8 @@ programs.dconf.profiles.user.databases = [{
 		font-name = "JetBrainsMono Nerd Font 11";
 		document-font-name = "JetBrainsMono Nerd Font 11";
 		monospace-font-name = "JetBrainsMono Nerd Font Mono 11";
+		cursor-theme = "Plus-Ice";
+		cursor-size = lib.gvariant.mkInt32 24;
 		# Dark mode for GTK4/libadwaita apps, Adwaita-dark for GTK3,
 		# and LibreWolf/websites that respect prefers-color-scheme
 		color-scheme = "prefer-dark";
