@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports =
@@ -93,6 +93,34 @@ systemd.user.services.polkit-fuzzel = {
 				done
 			'';
 		in "${pkgs.cmd-polkit}/bin/cmd-polkit-agent --serial --command ${prompt}";
+		Restart = "on-failure";
+		RestartSec = 2;
+	};
+};
+
+# Idle handling: lock after 5 min, screen off 30 s later, suspend after
+# 15 min when on battery. Always lock before suspend/hibernate.
+systemd.user.services.swayidle = {
+	description = "Idle manager (lock, screen off, suspend)";
+	wantedBy = [ "graphical-session.target" ];
+	partOf = [ "graphical-session.target" ];
+	after = [ "graphical-session.target" ];
+	serviceConfig = {
+		ExecStart = let
+			lock = "${pkgs.swaylock}/bin/swaylock -f";
+			niri = "${pkgs.niri}/bin/niri";
+			suspendOnBattery = pkgs.writeShellScript "suspend-on-battery" ''
+				# ACAD/online is 1 when plugged in
+				[ "$(${pkgs.coreutils}/bin/cat /sys/class/power_supply/ACAD/online 2>/dev/null)" = 1 ] || ${pkgs.systemd}/bin/systemctl suspend
+			'';
+		in lib.concatStringsSep " " [
+			"${pkgs.swayidle}/bin/swayidle -w"
+			"timeout 300 '${lock}'"
+			"timeout 330 '${niri} msg action power-off-monitors'"
+			"timeout 900 '${suspendOnBattery}'"
+			"before-sleep '${lock}'"
+			"lock '${lock}'"
+		];
 		Restart = "on-failure";
 		RestartSec = 2;
 	};
