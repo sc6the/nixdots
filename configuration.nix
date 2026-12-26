@@ -63,6 +63,7 @@
   nixpkgs.config.allowUnfree = true;
 programs.niri.enable = true;
 programs.neovim = { enable = true; defaultEditor = true; };
+programs.yazi.enable = true;
 security.pam.services.swaylock = {};
 
 environment.systemPackages = with pkgs; [
@@ -77,6 +78,19 @@ environment.systemPackages = with pkgs; [
 	brightnessctl
 	librewolf
 	fastfetch
+	btop
+
+	# yazi preview/search helpers (only run on demand)
+	ffmpegthumbnailer
+	poppler-utils
+	fd
+	ripgrep
+	fzf
+	zoxide
+	_7zz
+	jq
+	resvg
+	imagemagick
 	mpv
 	imv
 	zathura
