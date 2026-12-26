@@ -4,8 +4,8 @@
   "height": 28,
   "spacing": 4,
 
-  "modules-left": ["custom/nix", "niri/workspaces"],
-  "modules-center": ["clock"],
+  "modules-left": ["custom/nix", "clock", "niri/workspaces"],
+  "modules-center": [],
   "modules-right": ["network", "pulseaudio", "battery"],
 
   "custom/nix": {
