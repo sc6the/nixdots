@@ -20,6 +20,33 @@ Black and white, square corners, JetBrainsMono Nerd Font.
 
 The user name `simon` is set in `configuration.nix` and `dotfiles/swaylock/config`.
 
+## Spotify
+
+`spotify_player` is only the remote. The sound comes from Soloist, Spotify's own
+headless player, which runs as a user service and shows up as the device `nixos`.
+Needs Spotify Premium and the Spotify app on a phone in the same network.
+
+Once per machine, after the setup above:
+
+1. Generate a key at <https://developer.spotify.com/dashboard/soloist>
+   (keep it out of this repo), then save it and restart Soloist:
+   `soloist setup-api-key && systemctl --user restart soloist`
+2. Pair it. The firewall blocks this, so on a trusted network:
+   `sudo systemctl stop firewall`, play a song on the phone and pick `nixos` in its
+   device list, then `sudo systemctl start firewall`.
+3. Run `spotify_player` and approve the logins in the browser (up to three).
+   Press `D` and pick `nixos`.
+
+`client_id` in `dotfiles/spotify-player/app.toml` is my own Spotify app. With another
+account, [create one](https://developer.spotify.com/dashboard) with the Web API enabled
+and the redirect URI `http://127.0.0.1:8989/login`, and put its client ID there.
+
+Soloist builds expire after 90 days (the pinned 2.1.1 around 2027-03-22). To update:
+`sudo nix-channel --update && rebuild`.
+
+If something doesn't play, check `journalctl --user -u soloist` and the logs in
+`~/.cache/spotify-player`. Error 429 there means Spotify's rate limit: wait a bit.
+
 ## What needs a rebuild
 
 Run `rebuild` after changing `configuration.nix`, `dotfiles/yazi/` or the
