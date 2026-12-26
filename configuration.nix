@@ -231,6 +231,7 @@ environment.systemPackages = with pkgs; [
 	librewolf
 	fastfetch
 	libnotify   # notify-send
+	jocalsend   # LocalSend in the terminal (TUI)
 	btop
 
 	# yazi preview/search helpers (only run on demand)
