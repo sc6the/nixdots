@@ -69,7 +69,19 @@
   nixpkgs.config.allowUnfree = true;
 programs.niri.enable = true;
 programs.neovim = { enable = true; defaultEditor = true; };
-programs.yazi.enable = true;
+programs.yazi = {
+	enable = true;
+	# Square popup borders: yazi hardcodes rounded corners, so patch them out.
+	# (yazi is then compiled locally instead of coming from the binary cache.)
+	package = pkgs.yazi.override {
+		yazi-unwrapped = pkgs.yazi-unwrapped.overrideAttrs (old: {
+			postPatch = (old.postPatch or "") + ''
+				grep -rl 'BorderType::Rounded' --include='*.rs' . \
+					| xargs sed -i 's/BorderType::Rounded/BorderType::Plain/g'
+			'';
+		});
+	};
+};
 security.pam.services.swaylock = {};
 
 environment.systemPackages = with pkgs; [
