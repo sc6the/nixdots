@@ -1,6 +1,7 @@
 # JetBrainsMono Nerd Font that draws capitals as lowercase letters. fuzzel has no
 # lowercase option, so it uses this font (fuzzel.ini): that covers the launcher, the
-# bar menus and password prompts. Only the look changes, not the text itself.
+# bar menus and password prompts. waybar and mako use it too. Only the look changes,
+# not the text itself.
 { runCommand, python3, nerd-fonts }:
 
 runCommand "jetbrainsmono-lowercase" {

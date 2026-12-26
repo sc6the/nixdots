@@ -1,6 +1,6 @@
 # Monochrome notifications: black box, white text, square white border
 
-font=JetBrainsMono Nerd Font 10
+font=JetBrainsMono Lowercase 10
 background-color=#000000
 text-color=#ffffff
 border-color=#ffffff
