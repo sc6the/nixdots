@@ -3,7 +3,11 @@
 { lib, librewolf, zip }:
 
 (librewolf.override {
-	# Both come signed from Mozilla and can still be disabled in the browser
+	# All come signed from Mozilla and can still be disabled in the browser
+	extraPolicies.ExtensionSettings."addon@darkreader.org" = {
+		installation_mode = "normal_installed";
+		install_url = "https://addons.mozilla.org/firefox/downloads/latest/darkreader/latest.xpi";
+	};
 	extraPolicies.ExtensionSettings."FirefoxColor@mozilla.com" = {
 		installation_mode = "normal_installed";
 		install_url = "https://addons.mozilla.org/firefox/downloads/latest/firefox-color/latest.xpi";
@@ -21,10 +25,16 @@
 				Services.obs.addObserver(async function apply(_s, topic) {
 					Services.obs.removeObserver(apply, topic);
 					const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
-					const theme = await AddonManager.getAddonByID("mono-theme@nixos.local");
-					if (theme) {
-						await theme.enable();
-						Services.prefs.setBoolPref("nixos.monoThemeApplied", true);
+					const { setTimeout } = ChromeUtils.importESModule("resource://gre/modules/Timer.sys.mjs");
+					// On the first start after an upgrade the theme registers a bit late: retry
+					for (let i = 0; i < 20; i++) {
+						const theme = await AddonManager.getAddonByID("mono-theme@nixos.local");
+						if (theme) {
+							await theme.enable();
+							Services.prefs.setBoolPref("nixos.monoThemeApplied", true);
+							break;
+						}
+						await new Promise(r => setTimeout(r, 500));
 					}
 				}, "browser-delayed-startup-finished");
 			}

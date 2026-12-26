@@ -192,3 +192,14 @@
 	border: 1px solid #ffffff !important;
 }
 }
+
+/* No rounding on any web page (this also covers avatars, pills and round buttons) */
+*, *::before, *::after { border-radius: 0 !important; }
+
+/* Dark Reader's own popup and settings pages: teal/orange to black and grey */
+@-moz-document url-prefix("moz-extension://") {
+	html:has(> head > meta[name="theme-color"][content="#0B2228"]) {
+		background: #000000 !important;
+		filter: grayscale(1) brightness(1.3) contrast(1.25) !important;
+	}
+}

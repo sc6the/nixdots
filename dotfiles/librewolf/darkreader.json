@@ -1,0 +1,13 @@
+{
+  "detectDarkTheme": false,
+  "theme": {
+    "mode": 1, "brightness": 100, "contrast": 100, "grayscale": 60, "sepia": 0,
+    "useFont": false, "fontFamily": "JetBrainsMono Nerd Font", "textStroke": 0,
+    "engine": "dynamicTheme", "stylesheet": "",
+    "darkSchemeBackgroundColor": "#000000", "darkSchemeTextColor": "#ffffff",
+    "lightSchemeBackgroundColor": "#ffffff", "lightSchemeTextColor": "#000000",
+    "scrollbarColor": "#555555", "selectionColor": "#ffffff",
+    "styleSystemControls": false, "lightColorScheme": "Default", "darkColorScheme": "Default",
+    "immediateModify": false
+  }
+}
