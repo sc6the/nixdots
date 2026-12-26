@@ -154,9 +154,12 @@ layout {
     // `draw-border-with-background`.
 
     // You can change how the focus ring looks.
+    // Black behind windows/workspaces (shown wherever the wallpaper doesn't cover)
+    background-color "#000000"
+
     focus-ring {
-        // Uncomment this line to disable the focus ring.
-        // off
+        // Disabled: the border below handles focused/unfocused outlines.
+        off
 
         // How many logical pixels the ring extends out from the windows.
         width 4
@@ -195,11 +198,10 @@ layout {
     border {
         // The settings are the same as for the focus ring.
         // If you enable the border, you probably want to disable the focus ring.
-        off
-
+        // Focused window: solid white. Unfocused: 25% white.
         width 4
-        active-color "#ffc87f"
-        inactive-color "#505050"
+        active-color "#ffffff"
+        inactive-color "#ffffff40"
 
         // Color of the border around windows that request your attention.
         urgent-color "#9b0000"
@@ -319,6 +321,12 @@ window-rule {
     // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width {}
+}
+
+// All windows fully opaque; don't fill the area behind windows with the border colour.
+window-rule {
+    opacity 1.0
+    draw-border-with-background false
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
