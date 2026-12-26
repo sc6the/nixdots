@@ -73,6 +73,9 @@ programs.localsend = { enable = true; openFirewall = true; };
 programs.neovim = { enable = true; defaultEditor = true; };
 programs.yazi = {
 	enable = true;
+	# The NixOS wrapper points yazi at a config dir in the Nix store, so
+	# ~/.config/yazi is ignored. Feed the theme in here instead (needs a rebuild).
+	settings.theme = builtins.fromTOML (builtins.readFile ./dotfiles/yazi/theme.toml);
 	# Square popup borders: yazi hardcodes rounded corners, so patch them out.
 	# (yazi is then compiled locally instead of coming from the binary cache.)
 	package = pkgs.yazi.override {
