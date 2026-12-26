@@ -199,7 +199,7 @@ layout {
         // The settings are the same as for the focus ring.
         // If you enable the border, you probably want to disable the focus ring.
         // Focused window: solid white. Unfocused: 25% white.
-        width 4
+        width 3
         active-color "#ffffff"
         inactive-color "#ffffff40"
 
