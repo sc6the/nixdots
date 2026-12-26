@@ -1,0 +1,16 @@
+# Flat white app icons for fuzzel. The black tile behind each one is invisible on
+# the black background and keeps the icon visible on the white selected row.
+# To add one: put an SVG in scalable/apps/, named like Icon= in the app's .desktop file.
+# Logos: Simple Icons (CC0). Symbols: Material Design Icons (Apache 2.0).
+[Icon Theme]
+Name=Mono-White
+Comment=Flat white icons
+Inherits=hicolor
+Directories=scalable/apps
+
+[scalable/apps]
+Size=48
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications

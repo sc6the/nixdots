@@ -18,6 +18,7 @@ for app in fastfetch foot fuzzel gtk-3.0 gtk-4.0 imv mako mpv spotify-player swa
 done
 link niri/config.kdl ~/.config/niri/config.kdl
 link btop/mono.theme ~/.config/btop/themes/mono.theme
+link icons/Mono-White ~/.local/share/icons/Mono-White
 link wallpapers/nix-lain.png ~/Pictures/wallpaper.jpg
 
 # btop rewrites its own config, so only set the theme in it
