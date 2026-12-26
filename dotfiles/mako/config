@@ -1,0 +1,27 @@
+# Monochrome notifications: black box, white text, square white border
+
+font=JetBrainsMono Nerd Font 10
+background-color=#000000
+text-color=#ffffff
+border-color=#ffffff
+border-size=2
+border-radius=0
+progress-color=over #555555
+
+width=320
+padding=10
+margin=10
+anchor=top-right
+max-visible=5
+icons=0
+
+# Disappear after 3 seconds, even if the app asks for longer
+default-timeout=3000
+ignore-timeout=1
+
+[urgency=low]
+border-color=#555555
+text-color=#bbbbbb
+
+[urgency=critical]
+border-color=#b56c6c
