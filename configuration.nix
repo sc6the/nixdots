@@ -278,6 +278,7 @@ environment.systemPackages = with pkgs; [
 
 fonts.packages = with pkgs; [
 	nerd-fonts.jetbrains-mono
+	(callPackage ./dotfiles/fuzzel/lowercase-font.nix { })   # for fuzzel
 ];
 
 # Make the Nerd Font the system default for every font category

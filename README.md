@@ -49,7 +49,7 @@ If something doesn't play, check `journalctl --user -u soloist` and the logs in
 
 ## What needs a rebuild
 
-Run `rebuild` after changing `configuration.nix`, `dotfiles/yazi/` or the
+Run `rebuild` after changing `configuration.nix`, `dotfiles/yazi/`, the fuzzel font or the
 LibreWolf theme and package. Everything else is read straight from here.
 
 ## Credits
