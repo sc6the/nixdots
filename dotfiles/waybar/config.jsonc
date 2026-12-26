@@ -28,14 +28,16 @@
     "format-ethernet": "  wired",
     "format-disconnected": "󰖪  offline",
     "tooltip-format-wifi": "{essid} ({signalStrength}%) · {ipaddr}",
-    "on-click": "foot nmtui"
+    "on-click": "~/.config/waybar/menus/wifi.sh",
+    "on-click-right": "foot nmtui"
   },
 
   "pulseaudio": {
     "format": "{icon}  {volume}%",
     "format-muted": "  muted",
     "format-icons": { "default": ["", "", ""] },
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click": "~/.config/waybar/menus/audio.sh",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "scroll-step": 5
   },
 
@@ -45,6 +47,7 @@
     "format-charging": "  {capacity}%",
     "format-plugged": "  {capacity}%",
     "format-icons": ["", "", "", "", ""],
-    "tooltip-format": "{timeTo}"
+    "tooltip-format": "{timeTo}",
+    "on-click": "~/.config/waybar/menus/battery.sh"
   }
 }
