@@ -51,6 +51,12 @@
   # Configure console keymap
   console.keyMap = "de";
 
+  # TTY + ly palette (same as foot): mono base with muted accents
+  console.colors = [
+    "000000" "b56c6c" "7f9f7f" "b8a978" "7c8fa6" "9c86a8" "7aa3a3" "bbbbbb"
+    "555555" "d18a8a" "a3bfa3" "d4c79a" "9fb0c4" "bba7c6" "9cc2c2" "ffffff"
+  ];
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."simon" = {
     isNormalUser = true;
@@ -149,6 +155,10 @@ programs.dconf.profiles.user.databases = [{
 		font-name = "JetBrainsMono Nerd Font 11";
 		document-font-name = "JetBrainsMono Nerd Font 11";
 		monospace-font-name = "JetBrainsMono Nerd Font Mono 11";
+		# Dark mode for GTK4/libadwaita apps, Adwaita-dark for GTK3,
+		# and LibreWolf/websites that respect prefers-color-scheme
+		color-scheme = "prefer-dark";
+		gtk-theme = "Adwaita-dark";
 	};
 }];
 
