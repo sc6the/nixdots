@@ -1,0 +1,12 @@
+# Filled in from the palette in theme.nix
+background-color=#@black@
+text-color=#@white@
+border-color=#@white@
+progress-color=over #@grey@
+
+[urgency=low]
+border-color=#@grey@
+text-color=#@light@
+
+[urgency=critical]
+border-color=#@red@

@@ -2,20 +2,21 @@
 #
 # Stylix's own app themes are off, they would replace the hand-made ones. Instead the
 # palette is filled into the files in dotfiles/ that use @red@, @grey@, ... :
-#   foot  -> /etc/stylix/foot.ini    (included by dotfiles/foot/foot.ini)
-#   btop  -> /etc/stylix/mono.theme  (dotfiles/btop/mono.theme links to it)
-#   yazi  -> read directly in configuration.nix
+#   foot, mako, GTK -> /etc/stylix/..., loaded by the app's own config in dotfiles/
+#   btop, LibreWolf -> /etc/stylix/..., the files in dotfiles/ are links to it
+#   yazi, LibreWolf theme -> read directly in configuration.nix
 { config, lib, pkgs, ... }:
 
 let
   c = config.lib.stylix.colors;
 
   palette = {
-    black = c.base00;
-    dark  = c.base02;
-    grey  = c.base03;
-    light = c.base05;
-    white = c.base07;
+    black  = c.base00;
+    darker = c.base01;
+    dark   = c.base02;
+    grey   = c.base03;
+    light  = c.base05;
+    white  = c.base07;
 
     red     = c.base08;  bright-red     = c.base12;
     green   = c.base0B;  bright-green   = c.base14;
@@ -100,6 +101,14 @@ in
     grey bright-red bright-green bright-yellow bright-blue bright-magenta bright-cyan white
   ];
 
-  environment.etc."stylix/foot.ini".text = fill ./dotfiles/foot/colors.ini;
-  environment.etc."stylix/mono.theme".text = fill ./dotfiles/btop/mono.theme.in;
+  environment.etc = lib.mapAttrs' (name: file: lib.nameValuePair "stylix/${name}" { text = fill file; }) {
+    "foot.ini"   = ./dotfiles/foot/colors.ini;
+    "mono.theme" = ./dotfiles/btop/mono.theme.in;
+    "mako"       = ./dotfiles/mako/colors.in;
+    "gtk3.css"   = ./dotfiles/gtk-3.0/colors.css.in;
+    "gtk4.css"   = ./dotfiles/gtk-4.0/colors.css.in;
+    "librewolf/userContent.css" = ./dotfiles/librewolf/chrome/userContent.css.in;
+    "librewolf/user.js"         = ./dotfiles/librewolf/user.js.in;
+    "librewolf/darkreader.json" = ./dotfiles/librewolf/darkreader.json.in;
+  };
 }

@@ -51,20 +51,21 @@ If something doesn't play, check `journalctl --user -u soloist` and the logs in
 
 ## What needs a rebuild
 
-Run `rebuild` after changing a `.nix` file, `dotfiles/yazi/`, `dotfiles/foot/colors.ini`,
-`dotfiles/btop/mono.theme.in`, the fuzzel font or the LibreWolf theme and package.
-Everything else is read straight from here. `git add` new files first, flakes ignore
-untracked ones.
+Run `rebuild` after changing a `.nix` file, `dotfiles/yazi/`, `dotfiles/foot/colors.ini`, any
+`.in` file, the fuzzel font or the LibreWolf theme and package. Everything else is read
+straight from here. `git add` new files first, flakes ignore untracked ones.
 
 Packages only change after `update` (then `rebuild`). To undo an update, restore
 `flake.lock` from git and rebuild.
 
 ## Colours
 
-The palette in `theme.nix` covers foot, btop, yazi, spotify-player (through foot) and the
-TTY. The files for foot, btop and yazi use names like `@red@` that are filled in on rebuild.
-waybar, fuzzel, mako, swaylock, GTK, LibreWolf and the shell prompt still have their own
-colours.
+The palette in `theme.nix` covers foot, btop, yazi, mako, GTK, LibreWolf, spotify-player
+(through foot) and the TTY. Their colour files use names like `@red@` that are filled in on
+rebuild. waybar, fuzzel, swaylock and the shell prompt still have their own colours.
+
+After changing the palette and running `rebuild`: `makoctl reload`, reopen GTK apps and
+LibreWolf, and for Dark Reader run `dotfiles/librewolf/apply-darkreader.sh` again.
 
 ## Credits
 

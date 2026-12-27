@@ -1,12 +1,10 @@
 # Monochrome notifications: black box, white text, square white border
 
 font=JetBrainsMono Lowercase 10
-background-color=#000000
-text-color=#ffffff
-border-color=#ffffff
+# Colours: palette from theme.nix, see colors.in (needs a rebuild)
+include=/etc/stylix/mako
 border-size=2
 border-radius=0
-progress-color=over #555555
 
 width=320
 padding=10
@@ -18,10 +16,3 @@ icons=0
 # Disappear after 3 seconds, even if the app asks for longer
 default-timeout=3000
 ignore-timeout=1
-
-[urgency=low]
-border-color=#555555
-text-color=#bbbbbb
-
-[urgency=critical]
-border-color=#b56c6c

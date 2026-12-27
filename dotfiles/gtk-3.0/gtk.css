@@ -1,24 +1,10 @@
 /* Monochrome + square for GTK3 apps (Adwaita-dark base) */
-@define-color theme_bg_color            #000000;
-@define-color theme_fg_color            #ffffff;
-@define-color theme_base_color          #000000;
-@define-color theme_text_color          #ffffff;
-@define-color theme_selected_bg_color   #ffffff;
-@define-color theme_selected_fg_color   #000000;
-@define-color insensitive_bg_color      #000000;
-@define-color insensitive_fg_color      #555555;
-@define-color theme_unfocused_bg_color  #000000;
-@define-color theme_unfocused_fg_color  #bbbbbb;
-@define-color theme_unfocused_base_color #000000;
-@define-color borders                   #555555;
-@define-color unfocused_borders         #333333;
-@define-color error_color               #b56c6c;
-@define-color warning_color             #b8a978;
-@define-color success_color             #7f9f7f;
+/* Colours: palette from theme.nix, see colors.css.in (needs a rebuild) */
+@import url("file:///etc/stylix/gtk3.css");
 
 * { border-radius: 0; -gtk-icon-shadow: none; }
 window, .background, decoration, headerbar, .titlebar, menu, .menu, popover,
 .popover, tooltip, button, entry, .entry, scrollbar slider, switch, switch slider,
 check, radio, notebook tab, list row { border-radius: 0; }
 window, .background, headerbar, .titlebar, decoration, menu, .menu, popover,
-.popover, tooltip, .view, treeview, textview, list { background-color: #000000; }
+.popover, tooltip, .view, treeview, textview, list { background-color: @theme_bg_color; }

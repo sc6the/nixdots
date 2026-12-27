@@ -243,7 +243,9 @@ environment.systemPackages = with pkgs; [
 	xwayland-satellite
 	wl-clipboard
 	brightnessctl
-	(callPackage ./dotfiles/librewolf/package.nix { })   # LibreWolf + Sidebery + mono theme
+	(callPackage ./dotfiles/librewolf/package.nix {
+		themeManifest = fillPalette ./dotfiles/librewolf/theme/manifest.json;
+	})   # LibreWolf + Sidebery + mono theme
 	fastfetch
 	libnotify   # notify-send
 	jocalsend   # LocalSend in the terminal (TUI)

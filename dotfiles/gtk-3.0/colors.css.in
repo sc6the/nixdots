@@ -1,0 +1,17 @@
+/* Filled in from the palette in theme.nix */
+@define-color theme_bg_color            #@black@;
+@define-color theme_fg_color            #@white@;
+@define-color theme_base_color          #@black@;
+@define-color theme_text_color          #@white@;
+@define-color theme_selected_bg_color   #@white@;
+@define-color theme_selected_fg_color   #@black@;
+@define-color insensitive_bg_color      #@black@;
+@define-color insensitive_fg_color      #@grey@;
+@define-color theme_unfocused_bg_color  #@black@;
+@define-color theme_unfocused_fg_color  #@light@;
+@define-color theme_unfocused_base_color #@black@;
+@define-color borders                   #@grey@;
+@define-color unfocused_borders         #333333;
+@define-color error_color               #@red@;
+@define-color warning_color             #@yellow@;
+@define-color success_color             #@green@;
