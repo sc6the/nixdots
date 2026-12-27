@@ -1,3 +1,6 @@
+/* Colours: palette from theme.nix, see colors.css.in (needs a rebuild) */
+@import url("file:///etc/stylix/waybar.css");
+
 * {
   font-family: "JetBrainsMono Lowercase", "JetBrainsMono Nerd Font", monospace;
   font-size: 13px;
@@ -7,8 +10,8 @@
 }
 
 window#waybar {
-  background: #000000;
-  color: #ffffff;
+  background: @black;
+  color: @white;
 }
 
 #custom-nix,
@@ -16,12 +19,12 @@ window#waybar {
 #network,
 #pulseaudio,
 #battery {
-  color: #ffffff;
+  color: @white;
   padding: 0 10px;
 }
 
 #workspaces button {
-  color: rgba(255, 255, 255, 0.5);
+  color: alpha(@white, 0.5);
   background: transparent;
   padding: 0 6px;
   box-shadow: none;
@@ -29,13 +32,13 @@ window#waybar {
 }
 
 #workspaces button.active {
-  color: #ffffff;
+  color: @white;
 }
 
 #workspaces button:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: alpha(@white, 0.1);
 }
 
 #battery.critical:not(.charging) {
-  color: #ff5555;
+  color: @red;
 }

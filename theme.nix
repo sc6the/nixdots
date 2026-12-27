@@ -2,8 +2,8 @@
 #
 # Stylix's own app themes are off, they would replace the hand-made ones. Instead the
 # palette is filled into the files in dotfiles/ that use @red@, @grey@, ... :
-#   foot, mako, GTK -> /etc/stylix/..., loaded by the app's own config in dotfiles/
-#   btop, LibreWolf -> /etc/stylix/..., the files in dotfiles/ are links to it
+#   foot, mako, GTK, waybar, fuzzel -> /etc/stylix/..., loaded by the app's own config in dotfiles/
+#   btop, LibreWolf, swaylock -> /etc/stylix/..., the files in dotfiles/ are links to it
 #   yazi, LibreWolf theme -> read directly in configuration.nix
 { config, lib, pkgs, ... }:
 
@@ -107,6 +107,9 @@ in
     "mako"       = ./dotfiles/mako/colors.in;
     "gtk3.css"   = ./dotfiles/gtk-3.0/colors.css.in;
     "gtk4.css"   = ./dotfiles/gtk-4.0/colors.css.in;
+    "waybar.css" = ./dotfiles/waybar/colors.css.in;
+    "fuzzel.ini" = ./dotfiles/fuzzel/colors.ini.in;
+    "swaylock"   = ./dotfiles/swaylock/config.in;
     "librewolf/userContent.css" = ./dotfiles/librewolf/chrome/userContent.css.in;
     "librewolf/user.js"         = ./dotfiles/librewolf/user.js.in;
     "librewolf/darkreader.json" = ./dotfiles/librewolf/darkreader.json.in;

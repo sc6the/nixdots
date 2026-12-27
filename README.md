@@ -20,7 +20,7 @@ Black and white, square corners, JetBrainsMono Nerd Font.
 6. Start LibreWolf once and close it. Run `./install.sh` again, then
    `dotfiles/librewolf/apply-darkreader.sh`.
 
-The user name `simon` is set in `configuration.nix` and `dotfiles/swaylock/config`.
+The user name `simon` is set in `configuration.nix` and `dotfiles/swaylock/config.in`.
 
 ## Spotify
 
@@ -65,11 +65,11 @@ To run something once without installing it: `, cowsay hi`.
 
 ## Colours
 
-The palette in `theme.nix` covers foot, btop, yazi, mako, GTK, LibreWolf, spotify-player
-(through foot) and the TTY. Their colour files use names like `@red@` that are filled in on
-rebuild. waybar, fuzzel, swaylock and the shell prompt still have their own colours.
+The palette in `theme.nix` covers foot, btop, yazi, mako, GTK, LibreWolf, waybar, fuzzel,
+swaylock, spotify-player (through foot) and the TTY. Their colour files use names like `@red@` that are filled in on
+rebuild. Only the shell prompt still has its own colours (in `configuration.nix`).
 
-After changing the palette and running `rebuild`: `makoctl reload`, reopen GTK apps and
+After changing the palette and running `rebuild`: `makoctl reload; pkill -USR2 waybar`, reopen GTK apps and
 LibreWolf, and for Dark Reader run `dotfiles/librewolf/apply-darkreader.sh` again.
 
 ## Credits

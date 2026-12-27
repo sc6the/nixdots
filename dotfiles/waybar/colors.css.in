@@ -1,0 +1,4 @@
+/* Filled in from the palette in theme.nix */
+@define-color black #@black@;
+@define-color white #@white@;
+@define-color red   #@red@;

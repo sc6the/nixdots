@@ -1,0 +1,14 @@
+# Filled in from the palette in theme.nix
+# Colours are RRGGBBAA
+[colors]
+background=@black@ff
+text=@white@80
+prompt=@white@ff
+placeholder=@white@80
+input=@white@ff
+match=@white@ff
+selection=@white@ff
+selection-text=@black@ff
+selection-match=@black@ff
+counter=@white@80
+border=@white@ff
