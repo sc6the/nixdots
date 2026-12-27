@@ -1,11 +1,12 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-  // Compact, monochrome: square image logo, icon keys.
-  // Square image drawn with sixel (foot supports it). A terminal cell is about
-  // twice as tall as it is wide, so 22 columns x 10 rows comes out roughly square.
+  // Compact, monochrome: dithered image logo, icon keys.
+  // Drawn with sixel (foot supports it). halo.png is 198x200 px, exactly 22x10
+  // cells at foot's 9x20 px cell size, so the dither isn't blurred by scaling.
+  // Re-dither it if the font size changes. Source: https://wallhaven.cc/w/qrj31d
   "logo": {
     "type": "sixel",
-    "source": "~/.config/fastfetch/logo.png",
+    "source": "~/.config/fastfetch/halo.png",
     "width": 22,
     "height": 10,
     "padding": { "top": 1, "left": 1, "right": 2 }
