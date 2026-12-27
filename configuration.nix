@@ -155,9 +155,9 @@ systemd.user.services.soloist = {
 	};
 };
 
-# Monochrome bash prompt:  [simon@nixos:~]$
-# user@host bold white, path light grey, brackets dark grey,
-# "$" white (muted red after a failed command), "#" for root
+# Minimal one-line bash prompt:  ~/nixos/dotfiles ›
+# Parent folders dark grey, current folder bold white, white arrow (muted red after a
+# failed command). Over SSH user@host is shown too. "#" instead of the arrow for root.
 programs.bash.promptInit = let
 	# "r;g;b" of a palette colour from theme.nix
 	rgb = base: lib.concatMapStringsSep ";" (x: config.lib.stylix.colors."${base}-rgb-${x}") [ "r" "g" "b" ];
@@ -165,11 +165,18 @@ in ''
 	if [ "$TERM" != "dumb" ]; then
 		__prompt() {
 			local s=$?
-			local dim='\[\e[0;38;2;${rgb "base03"}m\]' grey='\[\e[0;38;2;${rgb "base05"}m\]'
-			local white='\[\e[1;38;2;${rgb "base07"}m\]' red='\[\e[1;38;2;${rgb "base08"}m\]'
-			local reset='\[\e[0m\]' title='\[\e]0;\u@\h: \w\a\]'
-			local mark="$white"; [ "$s" -ne 0 ] && mark="$red"
-			PS1="$title\n$dim[$white\u@\h$dim:$grey\w$dim]$mark\\\$$reset "
+			local dim='\[\e[0;38;2;${rgb "base03"}m\]' white='\[\e[1;38;2;${rgb "base07"}m\]'
+			local red='\[\e[1;38;2;${rgb "base08"}m\]' reset='\[\e[0m\]' title='\[\e]0;\u@\h: \w\a\]'
+			local mark=$'\u203a' host= arrow="$white" p=$PWD
+			case $p in "$HOME"|"$HOME"/*) p="~''${p#"$HOME"}" ;; esac
+			__dir=''${p##*/} __parent=''${p%/*}/
+			[ "$p" = "~" ] && __parent=
+			[ -n "$SSH_CONNECTION" ] && host='\u@\h '
+			[ "$EUID" -eq 0 ] && mark='#'
+			[ "$s" -ne 0 ] && arrow="$red"
+			# The folder variables are expanded when shown, so odd names can't run code
+			PS1="$title\n$dim$host\$__parent$white\$__dir''${__dir:+ }$arrow$mark$reset "
+			[ -n "$__dir" ] || PS1="$title\n$dim$host$white/ $arrow$mark$reset "
 		}
 		PROMPT_COMMAND="__prompt''${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 	fi
@@ -191,12 +198,46 @@ environment.sessionVariables = {
 	];
 };
 
+# Search tool colours. Not in sessionVariables: those also go through PAM, where "#" starts a comment
+environment.variables = {
+	# fzf (also inside yazi) in the palette from theme.nix, square borders
+	FZF_DEFAULT_OPTS = with config.lib.stylix.colors; lib.concatStringsSep " " [
+		"--border=sharp --prompt='> ' --pointer='>' --marker='+'"
+		"--color=fg:#${base05},bg:#${base00},hl:#${base07}:bold:underline"
+		"--color=fg+:#${base07}:bold,bg+:#${base02},hl+:#${base07}:bold:underline,gutter:#${base00}"
+		"--color=border:#${base03},info:#${base03},header:#${base03},separator:#${base03},scrollbar:#${base03}"
+		"--color=prompt:#${base07},pointer:#${base07},marker:#${base07},spinner:#${base05},query:#${base07}"
+	];
+	# grep and ripgrep: bold underlined matches, grey file names and line numbers
+	GREP_COLORS = "mt=1;4;97:fn=37:ln=90:bn=90:se=90";
+	RIPGREP_CONFIG_PATH = pkgs.writeText "ripgreprc" ''
+		--colors=match:none
+		--colors=match:fg:15
+		--colors=match:style:bold
+		--colors=match:style:underline
+		--colors=path:none
+		--colors=path:fg:7
+		--colors=line:none
+		--colors=line:fg:8
+		--colors=column:none
+		--colors=column:fg:8
+	'';
+};
+
 # ls colours in greyscale: bold white folders, italic links, bright executables,
 # grey archives/media, struck-through broken links
 programs.bash.enableLsColors = false;
 programs.bash.interactiveShellInit = ''
-	export LS_COLORS='rs=0:di=1;97:ln=3;37:mh=0:pi=37:so=37:do=37:bd=37:cd=37:or=9;90:mi=9;90:su=7;97:sg=7;97:ca=0:tw=1;97:ow=1;97:st=1;97:ex=1;37:*.tar=90:*.tgz=90:*.zip=90:*.gz=90:*.xz=90:*.zst=90:*.7z=90:*.rar=90:*.jpg=90:*.jpeg=90:*.png=90:*.gif=90:*.webp=90:*.svg=90:*.mp4=90:*.mkv=90:*.webm=90:*.mp3=90:*.flac=90:*.ogg=90:*.pdf=90'
+	export LS_COLORS='rs=0:di=1;97:ln=3;37:mh=0:pi=37:so=37:do=37:bd=37:cd=37:or=9;90:mi=9;90:su=7;97:sg=7;97:ca=0:tw=1;97:ow=1;97:st=1;97:ex=1;37:*.tar=90:*.tgz=90:*.zip=90:*.gz=90:*.xz=90:*.zst=90:*.7z=90:*.rar=90:*.jpg=90:*.jpeg=90:*.png=90:*.gif=90:*.webp=90:*.svg=90:*.mp4=90:*.mkv=90:*.webm=90:*.mp3=90:*.flac=90:*.ogg=90:*.pdf=90:*.readline-colored-completion-prefix=90'
+	# Tab completion uses the ls colours too, the part already typed is grey
+	bind 'set colored-stats on' 2>/dev/null
+	bind 'set colored-completion-prefix on' 2>/dev/null
 '';
+
+# Ctrl+R: search history with fzf (also Ctrl+T: files, Alt+C: cd)
+programs.fzf.keybindings = true;
+# z <part of a name>: jump to a folder you've been in, zi: pick one with fzf
+programs.zoxide.enable = true;
 
 # Shell shortcuts
 environment.shellAliases = {
@@ -206,6 +247,7 @@ environment.shellAliases = {
 	ff       = "fastfetch";
 	neofetch = "fastfetch";
 	c        = "clear";
+	grep     = "grep --color=auto";
 };
 # LocalSend protocol port for jocalsend (TUI), so other devices can find and send to you
 networking.firewall.allowedTCPPorts = [ 53317 ];
