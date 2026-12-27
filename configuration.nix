@@ -158,12 +158,15 @@ systemd.user.services.soloist = {
 # Monochrome bash prompt:  [simon@nixos:~]$
 # user@host bold white, path light grey, brackets dark grey,
 # "$" white (muted red after a failed command), "#" for root
-programs.bash.promptInit = ''
+programs.bash.promptInit = let
+	# "r;g;b" of a palette colour from theme.nix
+	rgb = base: lib.concatMapStringsSep ";" (x: config.lib.stylix.colors."${base}-rgb-${x}") [ "r" "g" "b" ];
+in ''
 	if [ "$TERM" != "dumb" ]; then
 		__prompt() {
 			local s=$?
-			local dim='\[\e[0;38;2;85;85;85m\]' grey='\[\e[0;38;2;187;187;187m\]'
-			local white='\[\e[1;38;2;255;255;255m\]' red='\[\e[1;38;2;181;108;108m\]'
+			local dim='\[\e[0;38;2;${rgb "base03"}m\]' grey='\[\e[0;38;2;${rgb "base05"}m\]'
+			local white='\[\e[1;38;2;${rgb "base07"}m\]' red='\[\e[1;38;2;${rgb "base08"}m\]'
 			local reset='\[\e[0m\]' title='\[\e]0;\u@\h: \w\a\]'
 			local mark="$white"; [ "$s" -ne 0 ] && mark="$red"
 			PS1="$title\n$dim[$white\u@\h$dim:$grey\w$dim]$mark\\\$$reset "

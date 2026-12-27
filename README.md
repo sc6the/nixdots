@@ -66,11 +66,12 @@ To run something once without installing it: `, cowsay hi`.
 ## Colours
 
 The palette in `theme.nix` covers foot, btop, yazi, mako, GTK, LibreWolf, waybar, fuzzel,
-swaylock, spotify-player (through foot) and the TTY. Their colour files use names like `@red@` that are filled in on
-rebuild. Only the shell prompt still has its own colours (in `configuration.nix`).
+swaylock, the shell prompt, spotify-player (through foot) and the TTY. The app colour files
+use names like `@red@` that are filled in on rebuild.
 
-After changing the palette and running `rebuild`: `makoctl reload; pkill -USR2 waybar`, reopen GTK apps and
-LibreWolf, and for Dark Reader run `dotfiles/librewolf/apply-darkreader.sh` again.
+After changing the palette and running `rebuild`: `makoctl reload; pkill -USR2 waybar`,
+reopen terminals, GTK apps and LibreWolf, and for Dark Reader run
+`dotfiles/librewolf/apply-darkreader.sh` again.
 
 ## Credits
 
