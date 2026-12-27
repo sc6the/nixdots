@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, fillPalette, ... }:
+{ config, lib, pkgs, inputs, fillPalette, ... }:
 
 {
   imports =
@@ -120,20 +120,26 @@ systemd.user.services.swayidle = {
 	};
 };
 
+# Apps taken from nixos-unstable because they need to be newer than the release has.
+# Add a name to the list to do the same for another one.
+nixpkgs.overlays = [ (final: prev: {
+	inherit (import inputs.nixpkgs-unstable {
+		inherit (prev.stdenv.hostPlatform) system;
+		config.allowUnfree = true;
+	})
+		claude-code
+		soloist;   # builds stop working 90 days after they were made
+}) ];
+
+# comma: run any program once without installing it, e.g. `, cowsay hi`.
+# Unknown commands also tell you which package has them.
+programs.nix-index-database.comma.enable = true;
+# The small database only knows programs, which is all that needs
+programs.nix-index.package =
+	inputs.nix-index-database.packages.${pkgs.stdenv.hostPlatform.system}.nix-index-with-small-db;
+
 # Spotify's own headless player. spotify-player only controls it: its built-in
 # playback is refused by Spotify ("audio key error").
-# Builds stop working 90 days after they were made. Until nixpkgs has a newer
-# one, use 2.1.1 (works until about 2027-03-22). After that: `update`.
-nixpkgs.overlays = [ (final: prev: {
-	soloist = if lib.versionAtLeast prev.soloist.version "2.1.1" then prev.soloist
-		else prev.soloist.overrideAttrs {
-			version = "2.1.1";
-			src = prev.fetchurl {
-				url = "https://web.archive.org/web/20261223084946id_/https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz";
-				hash = "sha256-f/leuzZQGHoHdBBvbENyT+oXQSYHa37olYZZrXZ18YY=";
-			};
-		};
-}) ];
 systemd.user.services.soloist = {
 	description = "Spotify Soloist (playback for spotify-player)";
 	wantedBy = [ "graphical-session.target" ];

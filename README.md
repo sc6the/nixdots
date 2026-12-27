@@ -43,8 +43,8 @@ Once per machine, after the setup above:
 account, [create one](https://developer.spotify.com/dashboard) with the Web API enabled
 and the redirect URI `http://127.0.0.1:8989/login`, and put its client ID there.
 
-Soloist builds expire after 90 days (the pinned 2.1.1 around 2027-03-22). To update:
-`update && rebuild`.
+Soloist builds expire after 90 days (2.1.1 around 2027-03-22). It comes from
+nixos-unstable, so to get a newer one: `update && rebuild`.
 
 If something doesn't play, check `journalctl --user -u soloist` and the logs in
 `~/.cache/spotify-player`. Error 429 there means Spotify's rate limit: wait a bit.
@@ -57,6 +57,11 @@ straight from here. `git add` new files first, flakes ignore untracked ones.
 
 Packages only change after `update` (then `rebuild`). To undo an update, restore
 `flake.lock` from git and rebuild.
+
+Most packages come from the 26.11 release. A few that need to be newer come from
+nixos-unstable, see `nixpkgs.overlays` in `configuration.nix`.
+
+To run something once without installing it: `, cowsay hi`.
 
 ## Colours
 
