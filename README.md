@@ -63,6 +63,12 @@ nixos-unstable, see `nixpkgs.overlays` in `configuration.nix`.
 
 To run something once without installing it: `, cowsay hi`.
 
+## Neovim
+
+LazyVim, in `dotfiles/nvim`. Plugins install themselves on first start and are pinned in
+`lazy-lock.json`. Mason is off (its binaries do not run on NixOS): add language servers and
+formatters to `environment.systemPackages`, and servers also to `lua/plugins/nixos.lua`.
+
 ## Colours
 
 The palette in `theme.nix` covers foot, btop, yazi, mako, GTK, LibreWolf, waybar, fuzzel,

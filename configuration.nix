@@ -264,15 +264,7 @@ networking.firewall.allowedUDPPorts = [ 53317 ];
 programs.neovim = {
 	enable = true;
 	defaultEditor = true;
-	# Built-in monochrome "quiet" colour scheme on the terminal's black background
-	configure.customRC = ''
-		set termguicolors
-		set background=dark
-		colorscheme quiet
-		highlight Normal guibg=NONE ctermbg=NONE
-		highlight NonText guibg=NONE ctermbg=NONE
-		highlight EndOfBuffer guibg=NONE ctermbg=NONE
-	'';
+	# LazyVim, set up in dotfiles/nvim. Setting `configure` here would make nvim ignore it.
 };
 programs.yazi = {
 	enable = true;
@@ -331,6 +323,15 @@ environment.systemPackages = with pkgs; [
 	git
 	gh   # GitHub CLI, also handles git logins
 	claude-code
+
+	# neovim (LazyVim): Mason is off, so its tools come from here
+	gcc           # compiles treesitter parsers
+	tree-sitter
+	lua-language-server
+	nil           # Nix language server
+	stylua
+	shfmt
+	lazygit
 ];
 
 fonts.packages = with pkgs; [
