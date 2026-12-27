@@ -311,8 +311,16 @@ animations {
     // Uncomment to turn off all animations.
     // off
 
-    // Slow down all animations by this factor. Values below 1 speed them up instead.
-    // slowdown 3.0
+    // Twice as fast as the default. Values above 1 slow animations down instead.
+    slowdown 0.5
+
+    // Windows appear and disappear instantly.
+    window-open {
+        off
+    }
+    window-close {
+        off
+    }
 }
 
 // Window rules let you adjust behavior for individual windows.
