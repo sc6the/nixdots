@@ -14,6 +14,15 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Faster boot: no menu countdown (hold Space while booting to get the menu)
+  boot.loader.timeout = 0;
+  # Clean black screen instead of scrolling boot text. Failed services still show up,
+  # and everything is in `journalctl -b`
+  boot.consoleLogLevel = 3;
+  boot.kernelParams = [ "systemd.show_status=auto" "rd.systemd.show_status=auto" ];
+  # Login screen: no 2 s wait after a wrong password (the lock screen keeps it)
+  security.pam.services.login.nodelay = true;
+
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -388,7 +397,11 @@ services.fwupd.enable = true;
 # Nix housekeeping
 nix.settings = {
 	experimental-features = [ "nix-command" "flakes" ];
-	auto-optimise-store = true;
+};
+# Merge duplicate files in the store on a schedule, not during every build
+nix.optimise = {
+	automatic = true;
+	dates = [ "weekly" ];
 };
 nix.gc = {
 	automatic = true;
