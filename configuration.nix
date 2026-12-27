@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, fillPalette, ... }:
 
 {
   imports =
@@ -50,12 +50,6 @@
 
   # Configure console keymap
   console.keyMap = "de";
-
-  # TTY + ly palette (same as foot): mono base with muted accents
-  console.colors = [
-    "000000" "b56c6c" "7f9f7f" "b8a978" "7c8fa6" "9c86a8" "7aa3a3" "bbbbbb"
-    "555555" "d18a8a" "a3bfa3" "d4c79a" "9fb0c4" "bba7c6" "9cc2c2" "ffffff"
-  ];
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."simon" = {
@@ -128,8 +122,8 @@ systemd.user.services.swayidle = {
 
 # Spotify's own headless player. spotify-player only controls it: its built-in
 # playback is refused by Spotify ("audio key error").
-# Builds stop working 90 days after they were made. Until the channel has a newer
-# one, use 2.1.1 (works until about 2027-03-22). After that: update the channel.
+# Builds stop working 90 days after they were made. Until nixpkgs has a newer
+# one, use 2.1.1 (works until about 2027-03-22). After that: `update`.
 nixpkgs.overlays = [ (final: prev: {
 	soloist = if lib.versionAtLeast prev.soloist.version "2.1.1" then prev.soloist
 		else prev.soloist.overrideAttrs {
@@ -172,10 +166,10 @@ programs.bash.promptInit = ''
 	fi
 '';
 
-# Cursor (niri also sets it, see config.kdl)
+# Cursor (set in theme.nix)
 environment.sessionVariables = {
-	XCURSOR_THEME = "Posy_Cursor_Mono";
-	XCURSOR_SIZE = "32";
+	XCURSOR_THEME = config.stylix.cursor.name;
+	XCURSOR_SIZE = toString config.stylix.cursor.size;
 	# nmtui (newt) in black/white instead of blue/red
 	NEWT_COLORS = lib.concatStringsSep ";" [
 		"root=white,black" "border=white,black" "window=white,black" "shadow=black,black"
@@ -197,8 +191,9 @@ programs.bash.interactiveShellInit = ''
 
 # Shell shortcuts
 environment.shellAliases = {
-	rebuild  = "sudo nixos-rebuild switch";
-	reload   = "sudo nixos-rebuild switch";
+	rebuild  = "nixos-rebuild switch --elevate sudo --flake ~/nixos";
+	reload   = "rebuild";
+	update   = "nix flake update --flake ~/nixos";   # then rebuild
 	ff       = "fastfetch";
 	neofetch = "fastfetch";
 	c        = "clear";
@@ -223,7 +218,7 @@ programs.yazi = {
 	enable = true;
 	# The NixOS wrapper points yazi at a config dir in the Nix store, so
 	# ~/.config/yazi is ignored. Feed the theme in here instead (needs a rebuild).
-	settings.theme = builtins.fromTOML (builtins.readFile ./dotfiles/yazi/theme.toml);
+	settings.theme = builtins.fromTOML (fillPalette ./dotfiles/yazi/theme.toml);
 	# Square popup borders: yazi hardcodes rounded corners, so patch them out.
 	# (yazi is then compiled locally instead of coming from the binary cache.)
 	package = pkgs.yazi.override {
@@ -238,7 +233,7 @@ programs.yazi = {
 security.pam.services.swaylock = {};
 
 environment.systemPackages = with pkgs; [
-	posy-cursors   # Posy_Cursor_Mono: white, fully monochrome
+	config.stylix.cursor.package
 	foot
 	fuzzel
 	waybar
@@ -277,18 +272,8 @@ environment.systemPackages = with pkgs; [
 ];
 
 fonts.packages = with pkgs; [
-	nerd-fonts.jetbrains-mono
 	(callPackage ./dotfiles/fuzzel/lowercase-font.nix { })   # for fuzzel, waybar, mako, swaylock
 ];
-
-# Make the Nerd Font the system default for every font category
-# (emoji still fall back to Noto Color Emoji)
-fonts.fontconfig.defaultFonts = {
-	sansSerif = [ "JetBrainsMono Nerd Font" ];
-	serif     = [ "JetBrainsMono Nerd Font" ];
-	monospace = [ "JetBrainsMono Nerd Font Mono" ];
-	emoji     = [ "Noto Color Emoji" ];
-};
 
 # Login screen: ly (terminal greeter) with monochrome matrix rain
 services.displayManager.ly = {
@@ -324,12 +309,12 @@ systemd.tmpfiles.rules = [ "d /var/lib/ly 0755 root root -" ];
 # GTK apps read their UI font from dconf, not fontconfig
 programs.dconf.enable = true;
 programs.dconf.profiles.user.databases = [{
-	settings."org/gnome/desktop/interface" = {
-		font-name = "JetBrainsMono Nerd Font 11";
-		document-font-name = "JetBrainsMono Nerd Font 11";
-		monospace-font-name = "JetBrainsMono Nerd Font Mono 11";
-		cursor-theme = "Posy_Cursor_Mono";
-		cursor-size = lib.gvariant.mkInt32 32;
+	settings."org/gnome/desktop/interface" = with config.stylix; {
+		font-name = "${fonts.sansSerif.name} ${toString fonts.sizes.applications}";
+		document-font-name = "${fonts.serif.name} ${toString fonts.sizes.applications}";
+		monospace-font-name = "${fonts.monospace.name} ${toString fonts.sizes.applications}";
+		cursor-theme = cursor.name;
+		cursor-size = lib.gvariant.mkInt32 cursor.size;
 		# Dark mode for GTK4/libadwaita apps, Adwaita-dark for GTK3,
 		# and LibreWolf/websites that respect prefers-color-scheme
 		color-scheme = "prefer-dark";

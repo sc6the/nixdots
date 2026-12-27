@@ -2,6 +2,8 @@
 
 Black and white, square corners, JetBrainsMono Nerd Font.
 
+- `flake.nix`, `flake.lock`: where packages come from, pinned to exact versions
+- `theme.nix`: colours, fonts and cursor in one place (Stylix)
 - `configuration.nix`: system, packages, services, shell prompt and aliases
 - `hardware-configuration.nix`: generated for this machine, replace it on another one
 - `dotfiles/`: app configs, linked into `~/.config` by `install.sh`
@@ -13,7 +15,7 @@ Black and white, square corners, JetBrainsMono Nerd Font.
    `cp /etc/nixos/hardware-configuration.nix ~/nixos/`
 3. In `configuration.nix`, set `boot.resumeDevice` to its swap partition.
 4. Point NixOS at the repo and build:
-   `sudo mv /etc/nixos /etc/nixos.bak && sudo ln -s ~/nixos /etc/nixos && sudo nixos-rebuild switch`
+   `sudo mv /etc/nixos /etc/nixos.bak && sudo ln -s ~/nixos /etc/nixos && sudo nixos-rebuild switch --flake ~/nixos#nixos`
 5. Run `./install.sh`, then log out and back in.
 6. Start LibreWolf once and close it. Run `./install.sh` again, then
    `dotfiles/librewolf/apply-darkreader.sh`.
@@ -42,15 +44,27 @@ account, [create one](https://developer.spotify.com/dashboard) with the Web API 
 and the redirect URI `http://127.0.0.1:8989/login`, and put its client ID there.
 
 Soloist builds expire after 90 days (the pinned 2.1.1 around 2027-03-22). To update:
-`sudo nix-channel --update && rebuild`.
+`update && rebuild`.
 
 If something doesn't play, check `journalctl --user -u soloist` and the logs in
 `~/.cache/spotify-player`. Error 429 there means Spotify's rate limit: wait a bit.
 
 ## What needs a rebuild
 
-Run `rebuild` after changing `configuration.nix`, `dotfiles/yazi/`, the fuzzel font or the
-LibreWolf theme and package. Everything else is read straight from here.
+Run `rebuild` after changing a `.nix` file, `dotfiles/yazi/`, `dotfiles/foot/colors.ini`,
+`dotfiles/btop/mono.theme.in`, the fuzzel font or the LibreWolf theme and package.
+Everything else is read straight from here. `git add` new files first, flakes ignore
+untracked ones.
+
+Packages only change after `update` (then `rebuild`). To undo an update, restore
+`flake.lock` from git and rebuild.
+
+## Colours
+
+The palette in `theme.nix` covers foot, btop, yazi, spotify-player (through foot) and the
+TTY. The files for foot, btop and yazi use names like `@red@` that are filled in on rebuild.
+waybar, fuzzel, mako, swaylock, GTK, LibreWolf and the shell prompt still have their own
+colours.
 
 ## Credits
 
