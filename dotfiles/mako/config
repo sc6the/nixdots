@@ -16,3 +16,7 @@ icons=0
 # Disappear after 3 seconds, even if the app asks for longer
 default-timeout=3000
 ignore-timeout=1
+
+# Longer for mounted drives, so there's time to click (opens yazi, see mount-notify.sh)
+[app-name=usb summary="Drive mounted"]
+default-timeout=5000

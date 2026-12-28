@@ -130,12 +130,41 @@ systemd.user.services.udiskie = {
 	after = [ "graphical-session.target" ];
 	serviceConfig = {
 		ExecStart = let
+			# Notification for mounted drives, a click opens yazi there
+			mountNotify = pkgs.writeShellApplication {
+				name = "mount-notify";
+				runtimeInputs = with pkgs; [ libnotify niri ];
+				text = builtins.readFile ./dotfiles/mako/mount-notify.sh;
+			};
 			settings = (pkgs.formats.yaml { }).generate "udiskie.yml" {
-				program_options = { automount = true; notify = true; tray = false; };
+				program_options = {
+					automount = true; notify = true; tray = false;
+					event_hook = "${lib.getExe mountNotify} {event} {mount_path} {id_label}";
+				};
+				# Replaced by mount-notify and usb-notify, udiskie only reports errors
+				notifications = { device_mounted = false; device_added = false; device_removed = false; };
 				# Ventoy's small boot partition, nothing to see there
 				device_config = [ { id_label = "VTOYEFI"; ignore = true; } ];
 			};
 		in "${pkgs.udiskie}/bin/udiskie --config ${settings}";
+		Restart = "on-failure";
+		RestartSec = 2;
+	};
+};
+
+# Notification when any USB device is plugged in or unplugged. Mounted drives get
+# a clickable one from udiskie above (mount-notify).
+systemd.user.services.usb-notify = {
+	description = "USB device notifications";
+	wantedBy = [ "graphical-session.target" ];
+	partOf = [ "graphical-session.target" ];
+	after = [ "graphical-session.target" ];
+	serviceConfig = {
+		ExecStart = lib.getExe (pkgs.writeShellApplication {
+			name = "usb-notify";
+			runtimeInputs = with pkgs; [ systemd coreutils findutils gnugrep libnotify ];
+			text = builtins.readFile ./dotfiles/mako/usb-notify.sh;
+		});
 		Restart = "on-failure";
 		RestartSec = 2;
 	};
