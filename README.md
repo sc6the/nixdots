@@ -5,17 +5,20 @@ Black and white, square corners, JetBrainsMono Nerd Font.
 - `flake.nix`, `flake.lock`: where packages come from, pinned to exact versions
 - `theme.nix`: colours, fonts and cursor in one place (Stylix)
 - `configuration.nix`: system, packages, services, shell prompt and aliases
-- `hardware-configuration.nix`: generated for this machine, replace it on another one
+- `hosts/`: what differs per machine (boot loader, host name, disks): `laptop` is `nixos`, `pc` is `pc`
 - `dotfiles/`: app configs, linked into `~/.config` by `install.sh`
 
 ## Setup on a new machine
 
-1. Clone this repo to `~/nixos`.
-2. Copy that machine's own hardware config over the one here:
-   `cp /etc/nixos/hardware-configuration.nix ~/nixos/`
-3. In `configuration.nix`, set `boot.resumeDevice` to its swap partition.
-4. Point NixOS at the repo and build:
-   `sudo mv /etc/nixos /etc/nixos.bak && sudo ln -s ~/nixos /etc/nixos && sudo nixos-rebuild switch --flake ~/nixos#nixos`
+1. Clone this repo to `~/nixos` (`nix-shell -p git` if git is missing).
+2. New machine only: copy `hosts/laptop` to `hosts/<name>`, put that machine's
+   `/etc/nixos/hardware-configuration.nix` in it, and set the host name, boot loader and
+   `boot.resumeDevice` (its swap partition, or delete the line) in `default.nix`. Add it to
+   `flake.nix` and `git add` it.
+3. Point NixOS at the repo:
+   `sudo mv /etc/nixos /etc/nixos.bak && sudo ln -s ~/nixos /etc/nixos`
+4. Build it by name the first time, after that `rebuild` is enough:
+   `nixos-rebuild switch --elevate sudo --flake ~/nixos#<name>`
 5. Run `./install.sh`, then log out and back in.
 6. Start LibreWolf once and close it. Run `./install.sh` again, then
    `dotfiles/librewolf/apply-darkreader.sh`.

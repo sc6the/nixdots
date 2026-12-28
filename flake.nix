@@ -20,16 +20,21 @@
     };
   };
 
-  outputs = { nixpkgs, stylix, nix-index-database, ... }@inputs: {
-    # The name has to match networking.hostName, so `rebuild` finds it by itself
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs; };
-      modules = [
-        stylix.nixosModules.stylix
-        nix-index-database.nixosModules.default
-        ./configuration.nix
-        ./theme.nix
-      ];
+  outputs = { nixpkgs, stylix, nix-index-database, ... }@inputs:
+    let
+      host = dir: nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          stylix.nixosModules.stylix
+          nix-index-database.nixosModules.default
+          ./configuration.nix
+          ./theme.nix
+          dir
+        ];
+      };
+    in {
+      # The names have to match networking.hostName, so `rebuild` finds them by itself
+      nixosConfigurations.nixos = host ./hosts/laptop;
+      nixosConfigurations.pc = host ./hosts/pc;
     };
-  };
 }

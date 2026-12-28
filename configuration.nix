@@ -5,17 +5,9 @@
 { config, lib, pkgs, inputs, fillPalette, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
-
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
+  # Shared by all machines. Boot loader, host name and disks are in hosts/
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Faster boot: no menu countdown (hold Space while booting to get the menu)
-  boot.loader.timeout = 0;
   # Clean black screen instead of scrolling boot text. Failed services still show up,
   # and everything is in `journalctl -b`
   boot.consoleLogLevel = 3;
@@ -23,7 +15,6 @@
   # Login screen: no 2 s wait after a wrong password (the lock screen keeps it)
   security.pam.services.login.nodelay = true;
 
-  networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -113,8 +104,8 @@ systemd.user.services.swayidle = {
 			lock = "${pkgs.swaylock}/bin/swaylock -f";
 			niri = "${pkgs.niri}/bin/niri";
 			suspendOnBattery = pkgs.writeShellScript "suspend-on-battery" ''
-				# ACAD/online is 1 when plugged in
-				[ "$(${pkgs.coreutils}/bin/cat /sys/class/power_supply/ACAD/online 2>/dev/null)" = 1 ] || ${pkgs.systemd}/bin/systemctl suspend
+				# ACAD/online is 0 on battery, and missing on the PC
+				[ "$(${pkgs.coreutils}/bin/cat /sys/class/power_supply/ACAD/online 2>/dev/null)" != 0 ] || ${pkgs.systemd}/bin/systemctl suspend
 			'';
 		in lib.concatStringsSep " " [
 			"${pkgs.swayidle}/bin/swayidle -w"
@@ -408,9 +399,6 @@ programs.dconf.profiles.user.databases = [{
 	};
 }];
 
-# Hibernation: resume from the disk swap partition
-boot.resumeDevice = "/dev/disk/by-uuid/9202d639-eecc-46a9-9f2f-2ec655708daf";
-
 # Compressed swap in RAM; higher priority than disk swap, so disk swap
 # is only touched under heavy pressure or for hibernation
 zramSwap.enable = true;
@@ -432,7 +420,6 @@ nix.gc = {
 	dates = "weekly";
 	options = "--delete-older-than 14d";
 };
-boot.loader.systemd-boot.configurationLimit = 10;
 
 
   # List packages installed in system profile.
