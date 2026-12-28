@@ -129,6 +129,27 @@ systemd.user.services.swayidle = {
 	};
 };
 
+# Mount USB sticks and external drives when plugged in, under /run/media/<user>/<label>
+# (`g u` in yazi). Run `udiskie-umount -a` before unplugging.
+services.udisks2.enable = true;
+systemd.user.services.udiskie = {
+	description = "Automount external drives";
+	wantedBy = [ "graphical-session.target" ];
+	partOf = [ "graphical-session.target" ];
+	after = [ "graphical-session.target" ];
+	serviceConfig = {
+		ExecStart = let
+			settings = (pkgs.formats.yaml { }).generate "udiskie.yml" {
+				program_options = { automount = true; notify = true; tray = false; };
+				# Ventoy's small boot partition, nothing to see there
+				device_config = [ { id_label = "VTOYEFI"; ignore = true; } ];
+			};
+		in "${pkgs.udiskie}/bin/udiskie --config ${settings}";
+		Restart = "on-failure";
+		RestartSec = 2;
+	};
+};
+
 # Apps taken from nixos-unstable because they need to be newer than the release has.
 # Add a name to the list to do the same for another one.
 nixpkgs.overlays = [ (final: prev: {
@@ -301,6 +322,7 @@ environment.systemPackages = with pkgs; [
 	})   # LibreWolf + Sidebery + mono theme
 	fastfetch
 	libnotify   # notify-send
+	udiskie   # automount (user service above), udiskie-umount
 	jocalsend   # LocalSend in the terminal (TUI)
 	btop
 	spotify-player   # Spotify remote in the terminal, run: spotify_player
