@@ -271,6 +271,7 @@ programs.yazi = {
 	# The NixOS wrapper points yazi at a config dir in the Nix store, so
 	# ~/.config/yazi is ignored. Feed the theme in here instead (needs a rebuild).
 	settings.theme = builtins.fromTOML (fillPalette ./dotfiles/yazi/theme.toml);
+	settings.keymap = builtins.fromTOML (builtins.readFile ./dotfiles/yazi/keymap.toml);
 	# Square popup borders: yazi hardcodes rounded corners, so patch them out.
 	# (yazi is then compiled locally instead of coming from the binary cache.)
 	package = pkgs.yazi.override {
