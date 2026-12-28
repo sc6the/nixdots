@@ -1,0 +1,111 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index bd4f71b..d5403d5 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -29,7 +29,7 @@ network-interface = { version = "2", features = ["serde"] }
+ ratatui = "0.29"
+ ratatui-explorer = "0.2"
+ rcgen = "0.14"
+-reqwest = { version = "0.12", features = ["json"] }
++reqwest = { version = "0.12", features = ["json", "native-tls"] }
+ rustix = { version = "1", default-features = false, features = ["system"] }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+diff --git a/src/config.rs b/src/config.rs
+index 70b11c9..746282d 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -10,6 +10,7 @@ use figment::{
+ };
+ use local_ip_address::local_ip;
+ use serde::{Deserialize, Deserializer, Serialize};
++use tokio_rustls::rustls::pki_types::{CertificateDer, pem::PemObject};
+ 
+ use crate::{
+     DEFAULT_PORT, MULTICAST_IP,
+@@ -88,6 +89,10 @@ impl Config {
+                 .map_err(Box::new)? // boxed because the error size from figment is large
+         };
+ 
++        // LocalSend expects the hash of the certificate here (also replaces an old saved one)
++        let mut config = config;
++        config.device.fingerprint = cert_fingerprint(&config.ssl().1)?;
++
+         log::debug!("using config: {config:?}");
+ 
+         Ok(config)
+@@ -101,6 +106,12 @@ impl Config {
+     }
+ }
+ 
++fn cert_fingerprint(cert: &Path) -> Result<String> {
++    let der = CertificateDer::from_pem_file(cert)
++        .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e.to_string()))?;
++    Ok(sha256::digest(der.as_ref()).to_uppercase())
++}
++
+ fn gen_ssl(key: &Path, cert: &Path) -> Result<String> {
+     let cert_key = rcgen::generate_simple_self_signed(vec!["*".into()])?;
+     let cert_text = cert_key.cert.pem();
+diff --git a/src/discovery.rs b/src/discovery.rs
+index de02fe5..a813399 100644
+--- a/src/discovery.rs
++++ b/src/discovery.rs
+@@ -79,14 +79,17 @@ impl JocalService {
+                 return;
+             }
+ 
++            // our own details, not the ones we just received
++            let mut ourself = self.config.device.clone();
++            ourself.announce = Some(false);
+             // Announce in return upon receiving a valid device message and it wants
+             // announcements
+             if let Err(e) =
+-                announce_multicast(&device, config.multicast_addr, self.socket.clone()).await
++                announce_multicast(&ourself, config.multicast_addr, self.socket.clone()).await
+             {
+                 warn!("Error during multicast announcement: {e}");
+             }
+-            if let Err(e) = announce_http(&device, Some(src), self.client.clone()).await {
++            if let Err(e) = announce_http(&ourself, Some(src), self.client.clone()).await {
+                 warn!("Error during HTTP announcement: {e}");
+             };
+         } else {
+@@ -111,7 +114,7 @@ pub async fn register_device(
+         .write()
+         .await
+         .insert(device.fingerprint.clone(), (addr, device.clone()));
+-    Json(device).into_response()
++    Json(service.config.device.clone()).into_response()
+ }
+ 
+ //-************************************************************************
+diff --git a/src/lib.rs b/src/lib.rs
+index a61e4c6..8185d6a 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -117,15 +117,22 @@ impl JocalService {
+         config: Config,
+     ) -> crate::error::Result<(Self, UnboundedReceiver<JocalEvent>)> {
+         let (tx, rx) = mpsc::unbounded_channel();
+-        let addr = SocketAddrV4::new(config.local_ip_addr, DEFAULT_PORT);
++        // bound to one address, Linux drops the multicast announcements
++        let addr = SocketAddrV4::new(Ipv4Addr::UNSPECIFIED, DEFAULT_PORT);
+         let socket = UdpSocket::bind(addr).await?;
+         socket.set_multicast_loop_v4(false)?;
+         socket.set_multicast_ttl_v4(1)?; // local subnet only
+-        socket.join_multicast_v4(MULTICAST_IP, *addr.ip())?;
++        socket.join_multicast_v4(MULTICAST_IP, config.local_ip_addr)?;
++
++        // newer LocalSend versions refuse senders that don't show a certificate
++        let (key, cert) = config.ssl();
++        let identity =
++            reqwest::Identity::from_pkcs8_pem(&std::fs::read(cert)?, &std::fs::read(key)?)?;
+ 
+         let client = reqwest::ClientBuilder::new()
+             // localsend certs are self-signed
+             .danger_accept_invalid_certs(true)
++            .identity(identity)
+             .build()?;
+ 
+         Ok((

@@ -343,7 +343,10 @@ environment.systemPackages = with pkgs; [
 	fastfetch
 	libnotify   # notify-send
 	udiskie   # automount (user service above), udiskie-umount
-	jocalsend   # LocalSend in the terminal (TUI)
+	# LocalSend in the terminal (TUI), patched so newer LocalSend versions find and accept it
+	(jocalsend.overrideAttrs (old: {
+		patches = (old.patches or [ ]) ++ [ ./dotfiles/jocalsend/localsend-compat.patch ];
+	}))
 	btop
 	spotify-player   # Spotify remote in the terminal, run: spotify_player
 	soloist   # plays the music for spotify-player (user service above)
