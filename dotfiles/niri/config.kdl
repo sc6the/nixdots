@@ -290,10 +290,10 @@ hotkey-overlay {
 // After enabling or disabling this, you need to restart the apps for this to take effect.
 prefer-no-csd
 
-// Posy's monochrome cursor (installed in configuration.nix)
+// Bibata Original Classic: black with white outline (installed in configuration.nix)
 cursor {
-    xcursor-theme "Posy_Cursor_Mono"
-    xcursor-size 32
+    xcursor-theme "Bibata-Original-Classic"
+    xcursor-size 24
 }
 
 // You can change the path where screenshots are saved.

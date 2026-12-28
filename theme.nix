@@ -86,9 +86,9 @@ in
 
     # niri also sets the cursor, see config.kdl
     cursor = {
-      package = pkgs.posy-cursors;   # white, fully monochrome
-      name = "Posy_Cursor_Mono";
-      size = 32;
+      package = pkgs.bibata-cursors;   # black with white outline, the older sharp-edged shape
+      name = "Bibata-Original-Classic";
+      size = 24;
     };
 
     targets.fontconfig.enable = true;
