@@ -296,6 +296,7 @@ environment.shellAliases = {
 	update   = "nix flake update --flake ~/nixos";   # then rebuild
 	ff       = "fastfetch";
 	neofetch = "fastfetch";
+	localsend = "jocalsend";
 	c        = "clear";
 	grep     = "grep --color=auto";
 };
